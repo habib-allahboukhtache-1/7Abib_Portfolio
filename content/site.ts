@@ -724,3 +724,21 @@ export const journey = [
     body: "Continuing to explore software engineering, AI, and product development — one shipped thing at a time.",
   },
 ];
+
+export const principles = [
+  {
+    index: "01",
+    title: "Clarity over decoration",
+    body: "Every element should earn its place. Hierarchy, spacing, and type do the heavy lifting before anything else is added.",
+  },
+  {
+    index: "02",
+    title: "Build to understand",
+    body: "I learn by making things — small tools, full-stack products, and experiments that turn an idea into something testable.",
+  },
+  {
+    index: "03",
+    title: "Details are the product",
+    body: "The difference between working and worth using lives in the edges: transitions, empty states, and the way a page responds.",
+  },
+];
