@@ -214,6 +214,30 @@ export const projects: Project[] = [
         response:
           "A dedicated IDE sidecar on 127.0.0.1 handles the PTY WebSocket terminal and preview detection (Next.js, Vite, static, custom servers) with readiness polling and error capture.",
       },
-    ]
+    ],
+    notes: [
+      "A quiet, editor-like workspace rather than a chat-bubble interface.",
+      "Local models treated as a first-class part of the toolchain.",
+      "Interface states designed around latency, context, and control.",
+    ],
+    stack: [
+      "Next.js 16 (App Router)",
+      "TypeScript",
+      "Tailwind CSS v4",
+      "Motion",
+      "Prisma ORM",
+      "SQLite",
+      "Monaco Editor",
+      "xterm.js + node-pty",
+      "Local LLM runtimes (Ollama & OpenAI-compatible)",
+      "Vitest · Playwright",
+    ],
+    stackShort: ["Next.js", "TypeScript", "Prisma + SQLite", "Local LLMs"],
+    accent: "#8b7cf6",
+    accentSoft: "#2a2545",
+    links: {
+      repository: "https://github.com/habib-allahboukhtache-1/locally",
+    },
+  }
   }
 ];
