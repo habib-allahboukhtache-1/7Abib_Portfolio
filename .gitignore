@@ -16,3 +16,8 @@ next-env.d.ts
 public/preview.html
 public/images/about-landscape.jpg
 public/images/hero-architecture.jpg
+
+# Local-only helpers and legacy images (not part of the deployed site)
+public/preview.html
+public/images/about-landscape.jpg
+public/images/hero-architecture.jpg
