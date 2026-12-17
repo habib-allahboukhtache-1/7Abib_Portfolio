@@ -155,6 +155,10 @@ export const projects: Project[] = [
     tagline:
       "A privacy-first local AI workspace — streaming chat and an agentic IDE on your own hardware.",
     summary:
-      "A local-first AI environment: streaming chat and an agentic IDE that run entirely on your machine, with no cloud calls or API keys required."
+      "A local-first AI environment: streaming chat and an agentic IDE that run entirely on your machine, with no cloud calls or API keys required.",
+    problem:
+      "Most AI tooling sends your code, prompts, and project context to someone else's server. Locally starts from the opposite assumption: the model, the workspace, and the files should live on the same machine, under your control — with no API key and no telemetry between you and the work.",
+    overview:
+      "Locally connects to your local LLM runtimes — Ollama, LM Studio, llama.cpp, GPT4All, text-generation-webui, or any OpenAI-compatible local endpoint — and gives you two integrated workspaces behind one shared core. Locally Chat offers fast streaming conversations with collapsible reasoning blocks, live tokens-per-second and time-to-first-token telemetry, a context usage meter, message branching on edit, model switching, a command palette, and local SQLite history. Locally IDE is an agentic code workspace for any local folder: a Monaco editor with real TypeScript and ESLint diagnostics, an integrated terminal, auto-detected live app preview, task cards, diff review, and one-click checkpoints before the agent touches anything."
   }
 ];
