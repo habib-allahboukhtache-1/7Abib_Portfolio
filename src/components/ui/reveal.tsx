@@ -100,3 +100,46 @@ export function RevealItem({
   );
 }
 
+/** Masked, staggered reveal for display headlines. */
+export function LineReveal({
+  lines,
+  className,
+  delay = 0.2,
+  stagger = 0.11,
+  start = true,
+}: {
+  lines: ReactNode[];
+  className?: string;
+  delay?: number;
+  stagger?: number;
+  start?: boolean;
+}) {
+  const reduce = useReducedMotion();
+
+  return (
+    <span className={cn("block", className)}>
+      {lines.map((line, index) => (
+        <span
+          key={index}
+          className="block overflow-hidden pb-[0.09em] -mb-[0.09em]"
+        >
+          <motion.span
+            data-reveal=""
+            className="block will-change-transform"
+            initial={
+              reduce ? undefined : { y: "112%", opacity: start ? 0 : 1 }
+            }
+            animate={reduce ? undefined : { y: 0, opacity: 1 }}
+            transition={{
+              duration: 1.15,
+              delay: delay + index * stagger,
+              ease: EASE,
+            }}
+          >
+            {line}
+          </motion.span>
+        </span>
+      ))}
+    </span>
+  );
+}
