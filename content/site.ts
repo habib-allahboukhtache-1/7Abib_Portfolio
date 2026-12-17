@@ -407,3 +407,19 @@ export const projects: Project[] = [
   }
   }
 ];
+
+/**
+ * Additional build shown in the archive. Not a featured case study —
+ * kept brief and linked to its repository.
+ */
+export const alsoBuilt = {
+  name: "ENSIA Dormitory Management",
+  tagline: "A C++17 / Qt desktop system for dormitory allocation and restaurant menus.",
+  summary:
+    "A four-layer C++ desktop application — domain, application, infrastructure, presentation — with JSON persistence and corruption recovery, built as an OOP capstone at ENSIA.",
+  stack: ["C++17", "Qt 6", "CMake", "JSON persistence"],
+  links: {
+    repository:
+      "https://github.com/habib-allahboukhtache-1/ensia-dorm-management",
+  },
+} as const;
