@@ -613,5 +613,15 @@ export const skillGroups: SkillGroup[] = [
       { name: "Microsoft Azure", icon: "microsoftazure" },
       { name: "Google Cloud", icon: "googlecloud" },
     ],
+  },
+  {
+    label: "Hosting & deployment",
+    items: [
+      { name: "Vercel", icon: "vercel" },
+      { name: "Netlify", icon: "netlify" },
+      { name: "Render", icon: "render" },
+      { name: "Railway", icon: "railway" },
+      { name: "GitHub Pages", icon: "githubpages" },
+    ],
   }
 ];
