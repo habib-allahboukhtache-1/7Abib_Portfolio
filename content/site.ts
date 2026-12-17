@@ -360,6 +360,26 @@ export const projects: Project[] = [
       "Email digests record a DigestRun, so the same job is never emailed twice — notification fatigue is a product bug.",
       "Row-Level Security at the database layer isolates each user's pipeline, with JWT verification in Express in front of it.",
       "Engineered to run on a $0 free-tier stack — the pipeline is ordinary Node, Postgres, and cron, deliberately boring where it counts.",
+    ],
+    challenges: [
+      {
+        challenge:
+          "The same role appears on five boards with five titles. Naive matching either floods the dashboard with duplicates or merges genuinely different jobs.",
+        response:
+          "Fuzzy matching on normalized title + company with link preservation, covered by unit tests for the dedup, filter, and ranking logic plus a pipeline integration test.",
+      },
+      {
+        challenge:
+          "A user-defined match is only useful if it reacts immediately — saving a profile shouldn't wait for the next six-hour run.",
+        response:
+          "Profile saves trigger instant matching against the existing Postgres pool, and Scan Now (rate-limited) runs the full pipeline on demand.",
+      },
+      {
+        challenge:
+          "An automated emailer that repeats itself trains users to ignore it.",
+        response:
+          "Only un-notified matches are compiled into each digest, and every run is recorded — one job, one email.",
+      },
     ]
   }
 ];
