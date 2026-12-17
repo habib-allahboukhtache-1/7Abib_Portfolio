@@ -564,5 +564,14 @@ export const skillGroups: SkillGroup[] = [
       { name: "Tailwind CSS", icon: "tailwindcss" },
       { name: "Bootstrap", icon: "bootstrap" },
     ],
+  },
+  {
+    label: "Backend development",
+    items: [
+      { name: "Node.js", icon: "nodedotjs" },
+      { name: "Express", icon: "express" },
+      { name: "FastAPI", icon: "fastapi" },
+      { name: "Laravel", icon: "laravel" },
+    ],
   }
 ];
