@@ -246,6 +246,10 @@ export const projects: Project[] = [
     tagline:
       "A competitive programming platform with a hardened, multi-language Docker judge.",
     summary:
-      "Explore problems on a constellation map, write in a Monaco workbench, and submit to a judge that runs untrusted code in isolated Docker sandboxes."
+      "Explore problems on a constellation map, write in a Monaco workbench, and submit to a judge that runs untrusted code in isolated Docker sandboxes.",
+    problem:
+      "An online judge has to execute code it cannot trust, then tell the author exactly what happened — quickly and readably. Doing that safely means the execution environment, the database permissions, and the feedback loop all have to be designed together, not bolted on.",
+    overview:
+      "CodeLine is a full-stack competitive programming platform. Problems are mapped across topic constellations you can rotate and explore; solutions are written in a Monaco-powered workbench with persistent drafts and streamed verdicts; timed contests run with live standings. Submissions in Python 3, C++ (GCC 12), Java (JDK 21), and JavaScript (Node 20) execute per test case in hardened Docker containers. The platform runs on a zero-dollar stack: Vercel for the web app, Supabase for Postgres, Auth and Realtime, and GitHub Actions as the on-demand judge runner."
   }
 ];
