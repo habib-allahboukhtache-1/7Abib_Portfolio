@@ -380,6 +380,30 @@ export const projects: Project[] = [
         response:
           "Only un-notified matches are compiled into each digest, and every run is recorded — one job, one email.",
       },
-    ]
+    ],
+    notes: [
+      "A search-first layout with filters that stay legible.",
+      "Application stages that are easy to scan at a glance.",
+      "Less noise, more signal in the daily hunt.",
+    ],
+    stack: [
+      "React 19 + Vite 8",
+      "Tailwind CSS v4",
+      "TanStack React Query",
+      "Node.js + Express 5",
+      "Prisma 5",
+      "Supabase Postgres (Auth + RLS)",
+      "Resend (email digests)",
+      "node-cron · rss-parser · string-similarity",
+      "Jest",
+    ],
+    stackShort: ["React", "Vite", "Express", "Prisma + Supabase"],
+    accent: "#d8b273",
+    accentSoft: "#332817",
+    links: {
+      repository: "https://github.com/habib-allahboukhtache-1/Job-Hunter",
+      live: "https://job-hunter-psi-three.vercel.app/",
+    },
+  }
   }
 ];
