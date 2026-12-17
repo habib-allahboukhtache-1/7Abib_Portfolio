@@ -38,3 +38,28 @@ src/components/sections/ ← hero, work, recognition, about, skills, approach…
 src/components/ui/       ← reveal animations, icons, section labels
 scripts/fetch-icons.mjs  ← regenerates the brand-icon registry
 ```
+
+## Editing the content
+
+Everything personal is in **`content/site.ts`** — name, email, social
+links, projects, skills, recognition, journey. Replace these assets:
+
+- `public/images/portrait.jpg` — your portrait (arch component crops it)
+- `public/images/kolag-pitch.jpg`, `public/images/kolag-team.jpg` — event photos
+- `public/images/kolag/` — KOLAG concept visuals from the pitch
+- `public/og.jpg` — social-share image (1200×630)
+- `src/app/icon.svg` — favicon (the H mark)
+
+Project interface previews on the site are hand-built illustrative
+studies, labelled as such — they are not screenshots, and no metrics
+or user counts are claimed anywhere.
+
+## Deployment
+
+Static-friendly Next.js app. Deploy anywhere Node hosting runs
+(Vercel recommended). Set `NEXT_PUBLIC_SITE_URL` to your public origin
+for canonical/Open Graph URLs.
+
+## License
+
+MIT — see `LICENSE`.
