@@ -600,5 +600,18 @@ export const skillGroups: SkillGroup[] = [
       { name: "Supabase", icon: "supabase" },
       { name: "Firebase", icon: "firebase" },
     ],
+  },
+  {
+    label: "Cloud & DevOps",
+    items: [
+      { name: "Linux", icon: "linux" },
+      { name: "Git", icon: "git" },
+      { name: "GitHub Actions", icon: "githubactions" },
+      { name: "Docker", icon: "docker" },
+      { name: "Kubernetes", icon: "kubernetes" },
+      { name: "AWS", icon: "amazonaws" },
+      { name: "Microsoft Azure", icon: "microsoftazure" },
+      { name: "Google Cloud", icon: "googlecloud" },
+    ],
   }
 ];
