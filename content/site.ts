@@ -495,3 +495,16 @@ export const kolag = {
     { term: "Status", detail: "Concept & pitch — ENSIA incubator being explored" },
   ],
 } as const;
+
+export const about = {
+  label: "About me",
+  headingTop: "An ENSIA student",
+  headingMiddle: "with a passion for",
+  headingAccent: "AI",
+  headingBottom: "and software engineering.",
+  lead: "I'm Habib Allah Boukhtache, a second-year Artificial Intelligence Engineering student at ENSIA.",
+  body: [
+    "I like building software, exploring how AI systems work, and learning the craft of making interfaces that feel considered rather than assembled.",
+    "Most of what I know comes from building: a local-first AI workspace, an online judge, an automated job-discovery pipeline, and a C++ desktop system — projects that each taught me something a lecture alone would not have.",
+  ]
+};
