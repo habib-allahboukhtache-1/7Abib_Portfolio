@@ -701,3 +701,26 @@ export const approach = [
     body: "Iterate, test, learn, and refine. The second version is where the understanding from the first one pays off.",
   },
 ];
+
+export const journey = [
+  {
+    period: "2025",
+    title: "Joined ENSIA",
+    body: "Began studying Artificial Intelligence Engineering at ENSIA, Algeria.",
+  },
+  {
+    period: "2026",
+    title: "Built in public",
+    body: "Independent software projects across AI and software development — Locally, CodeLine, and Job Hunter among them.",
+  },
+  {
+    period: "Dec 2026",
+    title: "Ideathon winner",
+    body: "First place with the KOLAG team; now exploring the ENSIA incubator.",
+  },
+  {
+    period: "Present",
+    title: "Still building",
+    body: "Continuing to explore software engineering, AI, and product development — one shipped thing at a time.",
+  },
+];
