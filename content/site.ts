@@ -625,3 +625,11 @@ export const skillGroups: SkillGroup[] = [
     ],
   }
 ];
+
+/**
+ * Platforms and everyday tools, grouped by job. Icon chips only —
+ * shown separately from the core skills above so the grid stays
+ * readable. (Supabase / Firebase also provide auth; they are
+ * listed once, under Databases.)
+ */
+export const platformGroups: SkillGroup[] = [];
