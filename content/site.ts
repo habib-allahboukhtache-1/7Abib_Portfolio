@@ -573,5 +573,14 @@ export const skillGroups: SkillGroup[] = [
       { name: "FastAPI", icon: "fastapi" },
       { name: "Laravel", icon: "laravel" },
     ],
+  },
+  {
+    label: "AI / ML",
+    items: [
+      { name: "PyTorch", icon: "pytorch" },
+      { name: "TensorFlow", icon: "tensorflow" },
+      { name: "scikit-learn", icon: "scikitlearn" },
+      { name: "Hugging Face", icon: "huggingface" },
+    ],
   }
 ];
