@@ -5,8 +5,8 @@ import type { Project } from "@content/site";
  * They are intentionally illustrative, not screenshots.
  */
 export function ProjectPreview({ slug }: { slug: Project["slug"] }) {
-  void slug;
-  return <LocallyPreview />;
+  if (slug === "locally") return <LocallyPreview />;
+  return <CodeLinePreview />;
 }
 
 function Dot({ className }: { className?: string }) {
@@ -113,6 +113,130 @@ function LocallyPreview() {
               </svg>
             </span>
           </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+
+function CodeLinePreview() {
+  return (
+    <div className="h-full w-full bg-[#0e1116] font-sans text-[#dfe4ec]">
+      <div className="flex h-full flex-col">
+        <header className="flex h-[24px] shrink-0 items-center gap-1.5 border-b border-white/[0.07] bg-white/[0.02] px-2.5">
+          <Dot className="size-[4px] bg-[#ff5f57]/80" />
+          <Dot className="size-[4px] bg-[#febc2e]/80" />
+          <Dot className="size-[4px] bg-[#28c840]/80" />
+          <span className="ml-2 font-mono text-[5.5px] text-white/35">
+            codeline.app / problems / two-sum
+          </span>
+          <span className="ml-auto rounded-[2px] bg-[#78a9ff]/15 px-1.5 py-[2px] font-mono text-[5px] text-[#9cc0ff]">
+            Run ⌘↵
+          </span>
+        </header>
+
+        <div className="flex min-h-0 flex-1">
+          <div className="flex min-w-0 flex-1 flex-col">
+            <div className="flex h-[18px] shrink-0 items-center border-b border-white/[0.06]">
+              <span className="flex h-full items-center border-r border-white/[0.06] border-t border-t-[#78a9ff] bg-white/[0.03] px-2 font-mono text-[5.5px] text-white/70">
+                solution.py
+              </span>
+              <span className="px-2 font-mono text-[5.5px] text-white/25">
+                test_cases.py
+              </span>
+            </div>
+
+            <div className="flex min-h-0 flex-1 gap-2 bg-[#0b0e13] px-2 py-1.5 font-mono text-[5.6px] leading-[1.75]">
+              <div className="flex flex-col items-end text-white/20 select-none">
+                {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((n) => (
+                  <span key={n}>{n}</span>
+                ))}
+              </div>
+              <pre className="overflow-hidden">
+                <code>
+                  <span className="text-[#c792ea]">def</span>{" "}
+                  <span className="text-[#82aaff]">two_sum</span>
+                  <span className="text-white/45">(nums, target):</span>
+                  {"\n"}
+                  {"    "}
+                  <span className="text-white/70">seen</span>
+                  <span className="text-white/45"> = {"{}"}</span>
+                  {"\n"}
+                  {"    "}
+                  <span className="text-[#c792ea]">for</span>{" "}
+                  <span className="text-white/70">i, n</span>{" "}
+                  <span className="text-[#c792ea]">in</span>{" "}
+                  <span className="text-[#82aaff]">enumerate</span>
+                  <span className="text-white/45">(nums):</span>
+                  {"\n"}
+                  {"        "}
+                  <span className="text-[#c792ea]">if</span>{" "}
+                  <span className="text-white/70">target - n</span>{" "}
+                  <span className="text-[#c792ea]">in</span>{" "}
+                  <span className="text-white/70">seen:</span>
+                  {"\n"}
+                  {"            "}
+                  <span className="text-[#c792ea]">return</span>{" "}
+                  <span className="text-white/45">[</span>
+                  <span className="text-white/70">seen[target - n]</span>
+                  <span className="text-white/45">, i]</span>
+                  {"\n"}
+                  {"        "}
+                  <span className="text-white/70">seen[n]</span>
+                  <span className="text-white/45"> = i</span>
+                </code>
+              </pre>
+            </div>
+          </div>
+
+          <aside className="w-[36%] min-w-[106px] shrink-0 border-l border-white/[0.07] bg-[#11151b] p-2">
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-[5.5px] uppercase tracking-[0.14em] text-white/35">
+                Tests
+              </span>
+              <span className="flex items-center gap-1 rounded-[2px] bg-[#28c840]/10 px-1.5 py-[2px] text-[5px] font-medium text-[#71e08a]">
+                <Dot className="size-[3px] bg-[#71e08a]" />
+                Accepted
+              </span>
+            </div>
+
+            <div className="mt-2 space-y-1">
+              {[
+                ["01", "two_sum([2,7,11], 9)", "pass"],
+                ["02", "two_sum([3,3], 6)", "pass"],
+                ["03", "two_sum([1,4,6], 8)", "pass"],
+              ].map(([num, label, state]) => (
+                <div
+                  key={num}
+                  className="flex items-center gap-1 rounded-[2px] border border-white/[0.06] bg-white/[0.02] px-1.5 py-[3.5px]"
+                >
+                  <span className="font-mono text-[4.5px] text-white/25">
+                    {num}
+                  </span>
+                  <span className="truncate font-mono text-[4.8px] text-white/45">
+                    {label}
+                  </span>
+                  <span className="ml-auto size-[3px] shrink-0 rounded-full bg-[#71e08a]" />
+                  <span className="sr-only">{state}</span>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-2 border-t border-white/[0.06] pt-1.5">
+              <div className="flex justify-between font-mono text-[4.8px] text-white/30">
+                <span>runtime</span>
+                <span className="text-white/55">0.08 s</span>
+              </div>
+              <div className="mt-1 flex justify-between font-mono text-[4.8px] text-white/30">
+                <span>memory</span>
+                <span className="text-white/55">14.2 mb</span>
+              </div>
+              <div className="mt-2 h-[2px] w-full overflow-hidden rounded-full bg-white/[0.06]">
+                <div className="h-full w-[82%] rounded-full bg-[#78a9ff]/60" />
+              </div>
+            </div>
+          </aside>
         </div>
       </div>
     </div>
