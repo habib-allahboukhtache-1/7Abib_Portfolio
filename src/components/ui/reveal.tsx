@@ -47,3 +47,56 @@ type GroupProps = {
   once?: boolean;
 };
 
+/** Container that staggers its <RevealItem> children. */
+export function RevealGroup({
+  children,
+  className,
+  delay = 0,
+  stagger = 0.08,
+  once = true,
+}: GroupProps) {
+  return (
+    <motion.div
+      className={className}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once, margin: "0px 0px -10% 0px" }}
+      variants={{
+        hidden: {},
+        show: {
+          transition: { staggerChildren: stagger, delayChildren: delay },
+        },
+      }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export function RevealItem({
+  children,
+  className,
+  y = 24,
+}: {
+  children: ReactNode;
+  className?: string;
+  y?: number;
+}) {
+  const reduce = useReducedMotion();
+
+  const variants: Variants = {
+    hidden: reduce ? { opacity: 1 } : { opacity: 0, y },
+    show: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.85, ease: EASE },
+    },
+  };
+
+  return (
+    <motion.div data-reveal="" className={className} variants={variants}>
+      {children}
+    </motion.div>
+  );
+}
+
