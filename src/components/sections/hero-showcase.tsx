@@ -264,6 +264,107 @@ export function HeroShowcase() {
             </div>
           </Link>
         </motion.div>
+
+        {/* Layer 3 (Foreground bottom-right): CodeLine secondary interface */}
+        <motion.div
+          style={reduce ? undefined : { y: secondaryY }}
+          initial={reduce ? undefined : { opacity: 0, y: 32, scale: 0.96 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 1.05, delay: 0.58, ease: EASE }}
+          className="relative z-20 ml-auto mt-4 w-full max-w-[340px] sm:-mt-12 sm:mr-0 xl:-mr-2"
+        >
+          <Link
+            href="/projects/codeline"
+            aria-label="Explore CodeLine — a modern coding platform with an online judge"
+            className="group/code block overflow-hidden rounded-[12px] border border-white/[0.14] bg-[#0e1116]/95 shadow-[0_32px_70px_-20px_rgba(0,0,0,0.92),0_0_0_1px_rgba(161,138,104,0.18)] backdrop-blur-md transition-[transform,border-color] duration-500 ease-out-expo hover:-translate-y-1 hover:border-bronze/55"
+          >
+            {/* Header */}
+            <div className="flex items-center justify-between border-b border-white/[0.07] bg-white/[0.02] px-3 py-2">
+              <div className="flex items-center gap-1.5">
+                <span className="size-1.5 rounded-full bg-[#ff5f57]/80" />
+                <span className="size-1.5 rounded-full bg-[#febc2e]/80" />
+                <span className="size-1.5 rounded-full bg-[#28c840]/80" />
+                <span className="ml-1.5 font-mono text-[9px] text-white/45">
+                  codeline.app / two-sum
+                </span>
+              </div>
+              <span className="flex items-center gap-1 rounded-[3px] bg-[#28c840]/10 px-2 py-0.5 font-mono text-[8.5px] font-medium text-[#71e08a]">
+                <span className="size-1 rounded-full bg-[#71e08a]" />
+                Accepted
+              </span>
+            </div>
+
+            {/* Editor + Judge strip */}
+            <div className="grid grid-cols-[1fr_112px]">
+              <div className="bg-[#0b0e13] px-3 py-2.5 font-mono text-[9.5px] leading-[1.65]">
+                <div className="mb-1 flex items-center justify-between border-b border-white/[0.06] pb-1 text-[8.5px] text-white/55">
+                  <span>solution.py</span>
+                  <span className="text-[#9cc0ff]/80">Run ⌘↵</span>
+                </div>
+                <pre className="overflow-hidden">
+                  <code>
+                    <span className="text-[#c792ea]">def</span>{" "}
+                    <span className="text-[#82aaff]">two_sum</span>
+                    <span className="text-white/45">(nums, target):</span>
+                    {"\n"}
+                    {"  "}
+                    <span className="text-white/75">seen</span>
+                    <span className="text-white/45"> = {"{}"}</span>
+                    {"\n"}
+                    {"  "}
+                    <span className="text-[#c792ea]">for</span>{" "}
+                    <span className="text-white/75">i, n</span>{" "}
+                    <span className="text-[#c792ea]">in</span>{" "}
+                    <span className="text-[#82aaff]">enumerate</span>
+                    <span className="text-white/45">(nums):</span>
+                    {"\n"}
+                    {"    "}
+                    <span className="text-[#c792ea]">if</span>{" "}
+                    <span className="text-white/75">target - n</span>{" "}
+                    <span className="text-[#c792ea]">in</span>{" "}
+                    <span className="text-white/75">seen:</span>
+                    {"\n"}
+                    {"      "}
+                    <span className="text-[#c792ea]">return</span>{" "}
+                    <span className="text-white/45">[</span>
+                    <span className="text-white/75">seen[target-n]</span>
+                    <span className="text-white/45">, i]</span>
+                  </code>
+                </pre>
+              </div>
+
+              <div className="flex flex-col justify-between border-l border-white/[0.07] bg-[#11151b] p-2.5 font-mono text-[8.5px]">
+                <div className="space-y-1.5">
+                  <div className="uppercase tracking-[0.14em] text-white/35">
+                    Judge
+                  </div>
+                  <div className="flex items-center justify-between text-white/60">
+                    <span>Case 01</span>
+                    <span className="size-1.5 rounded-full bg-[#71e08a]" />
+                  </div>
+                  <div className="flex items-center justify-between text-white/60">
+                    <span>Case 02</span>
+                    <span className="size-1.5 rounded-full bg-[#71e08a]" />
+                  </div>
+                  <div className="flex items-center justify-between text-white/60">
+                    <span>Case 03</span>
+                    <span className="size-1.5 rounded-full bg-[#71e08a]" />
+                  </div>
+                </div>
+                <div className="border-t border-white/[0.06] pt-1.5 text-[8px] text-white/40">
+                  <div className="flex justify-between">
+                    <span>time</span>
+                    <span className="text-white/70">0.08 s</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>mem</span>
+                    <span className="text-white/70">14.2 mb</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </Link>
+        </motion.div>
       </div>
     </div>
   );
