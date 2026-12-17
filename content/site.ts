@@ -353,6 +353,13 @@ export const projects: Project[] = [
         title: "Storage & delivery",
         body: "Supabase Postgres via Prisma, protected by Row-Level Security and JWT checks in Express. Top matches go out as Resend email digests; the React dashboard reads the same ranked data.",
       },
+    ],
+    decisions: [
+      "Deduplicate before ranking, and keep every source URL — a merged record should lose noise, not provenance.",
+      "Scoring weights live in one config file, so what \"match\" means is explicit and tunable rather than buried in query code.",
+      "Email digests record a DigestRun, so the same job is never emailed twice — notification fatigue is a product bug.",
+      "Row-Level Security at the database layer isolates each user's pipeline, with JWT verification in Express in front of it.",
+      "Engineered to run on a $0 free-tier stack — the pipeline is ordinary Node, Postgres, and cron, deliberately boring where it counts.",
     ]
   }
 ];
