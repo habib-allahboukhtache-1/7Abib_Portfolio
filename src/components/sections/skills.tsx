@@ -1,4 +1,4 @@
-import { SkillList } from "@/components/skill-list";
+import { PlatformTools, SkillList } from "@/components/skill-list";
 import { SectionLabel } from "@/components/ui/section-label";
 import { Reveal } from "@/components/ui/reveal";
 
@@ -35,6 +35,22 @@ export function Skills() {
 
         <Reveal delay={0.1} className="mt-12 md:mt-14">
           <SkillList />
+        </Reveal>
+
+        <Reveal delay={0.16} className="mt-14 border-t border-line pt-10">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="eyebrow text-muted">Platforms &amp; tools</p>
+              <h3 className="display mt-3 text-[clamp(1.5rem,2.6vw,2rem)] leading-tight text-ink">
+                Around the <span className="italic">work.</span>
+              </h3>
+            </div>
+            <p className="max-w-[34ch] text-[12px] leading-[1.7] text-muted/85">
+              Auth, email, AI platforms, design, and automation — the
+              services good products lean on.
+            </p>
+          </div>
+          <PlatformTools />
         </Reveal>
       </div>
     </section>
