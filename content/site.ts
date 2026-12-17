@@ -582,5 +582,12 @@ export const skillGroups: SkillGroup[] = [
       { name: "scikit-learn", icon: "scikitlearn" },
       { name: "Hugging Face", icon: "huggingface" },
     ],
+  },
+  {
+    label: "Data science",
+    items: [
+      { name: "NumPy", icon: "numpy" },
+      { name: "pandas", icon: "pandas" },
+    ],
   }
 ];
