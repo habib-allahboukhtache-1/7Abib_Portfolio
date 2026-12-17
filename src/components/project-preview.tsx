@@ -6,13 +6,17 @@ import type { Project } from "@content/site";
  */
 export function ProjectPreview({ slug }: { slug: Project["slug"] }) {
   if (slug === "locally") return <LocallyPreview />;
-  return <CodeLinePreview />;
+  if (slug === "codeline") return <CodeLinePreview />;
+  return <JobHunterPreview />;
 }
 
 function Dot({ className }: { className?: string }) {
   return <span className={`inline-block rounded-full ${className}`} />;
 }
 
+/* ------------------------------------------------------------------ */
+/*  Locally — local-first AI workspace                                 */
+/* ------------------------------------------------------------------ */
 
 function LocallyPreview() {
   return (
@@ -119,6 +123,9 @@ function LocallyPreview() {
   );
 }
 
+/* ------------------------------------------------------------------ */
+/*  CodeLine — editor + judge                                          */
+/* ------------------------------------------------------------------ */
 
 function CodeLinePreview() {
   return (
@@ -243,3 +250,119 @@ function CodeLinePreview() {
   );
 }
 
+/* ------------------------------------------------------------------ */
+/*  Job Hunter — search + application tracker                          */
+/* ------------------------------------------------------------------ */
+
+function JobHunterPreview() {
+  const jobs = [
+    { company: "Arcadia", role: "Frontend Engineer", place: "Remote", tone: "bg-[#d8b273]" },
+    { company: "Northline", role: "Product Engineer", place: "Algiers", tone: "bg-[#9bb8f5]" },
+    { company: "Forma", role: "AI Engineer", place: "Hybrid", tone: "bg-[#8ec5a3]" },
+  ];
+
+  return (
+    <div className="h-full w-full bg-[#141310] font-sans text-[#efe9dd]">
+      <div className="flex h-full">
+        <aside className="flex w-[23%] min-w-[62px] flex-col border-r border-white/[0.07] bg-[#100f0c] px-2 py-2.5">
+          <div className="flex items-center gap-1">
+            <span className="grid size-[12px] place-items-center rounded-[2px] bg-[#d8b273] text-[6px] font-bold text-[#2a2110]">
+              J
+            </span>
+            <span className="text-[7px] font-medium">Job Hunter</span>
+          </div>
+
+          <div className="mt-3.5 space-y-[3px]">
+            {["Discover", "Saved", "Applied", "Interviews"].map((item, i) => (
+              <div
+                key={item}
+                className={`flex items-center justify-between rounded-[2px] px-1 py-[3.5px] ${
+                  i === 0 ? "bg-white/[0.07] text-white/85" : "text-white/35"
+                }`}
+              >
+                <span className="text-[5.5px]">{item}</span>
+                {i === 2 && (
+                  <span className="rounded-full bg-[#d8b273]/20 px-1 text-[4.5px] text-[#e0c188]">
+                    4
+                  </span>
+                )}
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-4">
+            <div className="text-[4.5px] uppercase tracking-[0.14em] text-white/25">
+              Filters
+            </div>
+            <div className="mt-1.5 flex flex-wrap gap-1">
+              {["Remote", "Full-time", "Junior"].map((filter, i) => (
+                <span
+                  key={filter}
+                  className={`rounded-full border px-1 py-[1.5px] text-[4.5px] ${
+                    i === 0
+                      ? "border-[#d8b273]/40 bg-[#d8b273]/10 text-[#e0c188]"
+                      : "border-white/10 text-white/35"
+                  }`}
+                >
+                  {filter}
+                </span>
+              ))}
+            </div>
+          </div>
+        </aside>
+
+        <div className="flex min-w-0 flex-1 flex-col">
+          <div className="flex h-[26px] shrink-0 items-center gap-2 border-b border-white/[0.07] px-2.5">
+            <span className="flex h-[15px] flex-1 items-center gap-1 rounded-[2px] border border-white/[0.08] bg-white/[0.03] px-1.5 text-[5px] text-white/25">
+              <svg
+                viewBox="0 0 12 12"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.2"
+                className="size-[6px]"
+                aria-hidden="true"
+              >
+                <circle cx="5" cy="5" r="3.2" />
+                <path d="m7.4 7.4 2.4 2.4" />
+              </svg>
+              Search roles, teams, places…
+            </span>
+            <span className="rounded-[2px] bg-[#d8b273] px-1.5 py-[2.5px] text-[4.8px] font-medium text-[#241b0c]">
+              Search
+            </span>
+          </div>
+
+          <div className="flex items-center justify-between px-2.5 pt-2">
+            <span className="text-[5.5px] text-white/40">
+              3 roles · updated today
+            </span>
+            <span className="text-[4.5px] text-white/25">Newest</span>
+          </div>
+
+          <div className="mt-1.5 flex-1 space-y-[5px] px-2.5 pb-2">
+            {jobs.map((job) => (
+              <div
+                key={job.company}
+                className="flex items-center gap-1.5 rounded-[3px] border border-white/[0.07] bg-white/[0.025] px-1.5 py-[5.5px]"
+              >
+                <span className={`size-[13px] shrink-0 rounded-[3px] ${job.tone} opacity-80`} />
+                <div className="min-w-0 leading-tight">
+                  <div className="truncate text-[6px] text-white/80">{job.role}</div>
+                  <div className="mt-[1px] text-[4.8px] text-white/35">
+                    {job.company} · {job.place}
+                  </div>
+                </div>
+                <span className="ml-auto shrink-0 rounded-[2px] border border-white/10 px-1 py-[1.5px] text-[4.3px] text-white/35">
+                  Save
+                </span>
+                <span className="shrink-0 rounded-[2px] bg-[#d8b273]/15 px-1 py-[1.5px] text-[4.3px] text-[#e0c188]">
+                  Apply
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
