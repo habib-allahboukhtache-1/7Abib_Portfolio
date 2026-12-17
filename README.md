@@ -10,7 +10,7 @@ built with Next.js (App Router), TypeScript, Tailwind CSS v4, and Motion.
 
 <p align="center">
   <a href="https://7abib-portfolio.vercel.app">
-    <img src="https://7abib-portfolio.vercel.app/og.jpg" alt="Portfolio preview" width="100%" />
+    <img src="https://raw.githubusercontent.com/habib-allahboukhtache-1/7Abib_Portfolio/main/public/images/portfolio-hero-dark.jpg" alt="Portfolio hero in dark mode — I build things worth using" width="100%" />
   </a>
 </p>
 
