@@ -4,6 +4,7 @@ import { about, principles, site } from "@content/site";
 import { Portrait } from "@/components/portrait";
 import { SectionLabel } from "@/components/ui/section-label";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/reveal";
+import { PlatformTools, SkillList } from "@/components/skill-list";
 import { Contact } from "@/components/sections/contact";
 import { ArrowLeft, Sparkle } from "@/components/ui/icons";
 
@@ -149,6 +150,39 @@ export default function AboutPage() {
               </RevealItem>
             ))}
           </RevealGroup>
+        </div>
+      </section>
+
+      <section
+        className="border-t border-line py-20 md:py-24"
+        aria-labelledby="toolkit-heading"
+      >
+        <div className="edge">
+          <div className="grid gap-6 md:grid-cols-[1.3fr_1fr] md:items-end">
+            <Reveal>
+              <SectionLabel>Skills &amp; toolkit</SectionLabel>
+              <h2
+                id="toolkit-heading"
+                className="display mt-5 text-[clamp(2rem,3.6vw,2.9rem)] leading-[1.05] text-ink"
+              >
+                Tools I <span className="italic">reach for.</span>
+              </h2>
+            </Reveal>
+            <Reveal delay={0.08} className="md:pb-1.5">
+              <p className="max-w-[36ch] text-[12.5px] leading-[1.7] text-muted md:ml-auto">
+                Grouped by where they sit in the work — the languages,
+                runtimes, and systems I use to build. Toolkit entries are
+                day-to-day tools, not proficiency claims.
+              </p>
+            </Reveal>
+          </div>
+          <Reveal delay={0.1} className="mt-12">
+            <SkillList />
+          </Reveal>
+          <Reveal delay={0.16} className="mt-12 border-t border-line pt-10">
+            <p className="eyebrow mb-7 text-muted">Platforms &amp; tools</p>
+            <PlatformTools />
+          </Reveal>
         </div>
       </section>
 
