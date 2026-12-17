@@ -165,6 +165,59 @@ export default async function ProjectPage({ params }: PageProps) {
             </Reveal>
 
             {/* 3 — Overview */}
+            <Reveal delay={0.06} className="mt-14">
+              <Eyebrow>Product overview</Eyebrow>
+              <p className="mt-6 text-[15px] leading-[1.85] text-ink-soft/90">
+                {project.overview}
+              </p>
+            </Reveal>
+
+            {/* 4 — Architecture */}
+            <Reveal delay={0.06} className="mt-16">
+              <Eyebrow>Technical architecture</Eyebrow>
+              <ol className="relative mt-8 space-y-0 border-t border-line">
+                {project.architecture.map((step, stepIndex) => (
+                  <li
+                    key={step.title}
+                    className="group relative grid gap-2 border-b border-line py-6 sm:grid-cols-[3.25rem_1fr] sm:gap-5"
+                  >
+                    <span className="pt-0.5 font-mono text-[10px] tabular-nums tracking-[0.1em] text-bronze">
+                      0{stepIndex + 1}
+                    </span>
+                    <div>
+                      <h3 className="font-serif text-[1.3rem] leading-tight tracking-[-0.01em] text-ink">
+                        {step.title}
+                      </h3>
+                      <p className="mt-2 max-w-[58ch] text-[13.5px] leading-[1.75] text-muted">
+                        {step.body}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </Reveal>
+
+            {/* 6 — Engineering decisions */}
+            <Reveal delay={0.06} className="mt-16">
+              <Eyebrow>Key engineering decisions</Eyebrow>
+              <ol className="mt-8 space-y-0 border-t border-line">
+                {project.decisions.map((decision, decisionIndex) => (
+                  <li
+                    key={decision.slice(0, 32)}
+                    className="flex gap-6 border-b border-line py-5"
+                  >
+                    <span className="pt-0.5 font-mono text-[9px] tabular-nums tracking-[0.08em] text-bronze">
+                      D{decisionIndex + 1}
+                    </span>
+                    <p className="text-[13.5px] leading-[1.75] text-ink-soft/90">
+                      {decision}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            </Reveal>
+
+            {/* 7 — Challenges & solutions */}
             <Reveal delay={0.06} className="mt-16">
               <Eyebrow>Challenges &amp; solutions</Eyebrow>
               <div className="mt-8 space-y-0 border-t border-line">
