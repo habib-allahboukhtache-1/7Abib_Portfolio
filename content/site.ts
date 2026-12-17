@@ -279,6 +279,26 @@ export const projects: Project[] = [
       "Row-Level Security across the Postgres tables, so hidden test cases stay hidden, roles cannot be escalated from the client, and standings cannot be spoofed by editing a row.",
       "Database-first queue discipline: a cooldown and a cap on active jobs per user keep one client from flooding the judge.",
       "GitHub Actions in drain mode as the judge fleet — a $0, always-available worker instead of a server that must be babysat.",
+    ],
+    challenges: [
+      {
+        challenge:
+          "Untrusted code is the product's input. A single escape — network access, a fork bomb, a runaway output stream — turns a judge into an incident.",
+        response:
+          "Defense in depth per container (network off, read-only rootfs, bounded /tmp, CPU/memory/PID limits, dropped capabilities, non-root user, output cap, external timeout), exercised by a 21-case fixture suite covering AC, WA, TLE, MLE, CE, RE, output floods, fork bombs, and network isolation across all four languages.",
+      },
+      {
+        challenge:
+          "Verdict latency kills flow. Waiting on a page reload to learn a submission failed is the difference between a tool and a chore.",
+        response:
+          "Verdicts and standings stream to the browser over Supabase Realtime, so results land in the workbench as they are decided.",
+      },
+      {
+        challenge:
+          "Running a judge 24/7 usually means paying for idle servers.",
+        response:
+          "The worker runs on demand: /api/judge dispatches a GitHub Actions run that claims queued work, executes it, and exits — zero dollars a month.",
+      },
     ]
   }
 ];
