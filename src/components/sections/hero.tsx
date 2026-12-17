@@ -85,6 +85,26 @@ export function Hero() {
 
           <motion.p
             data-reveal=""
+            className="mt-7 text-[13px] font-medium tracking-[0.01em] text-ink sm:text-[13.5px] xl:mt-8"
+            initial={reduce ? undefined : { opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.66, ease: EASE }}
+          >
+            {hero.identity.split(". ").map((part, partIndex, parts) => (
+              <span key={part}>
+                {partIndex > 0 && (
+                  <span aria-hidden="true" className="mx-1 text-bronze">
+                    ·
+                  </span>
+                )}
+                {part.replace(/\.$/, "")}
+                {partIndex === parts.length - 1 && "."}
+              </span>
+            ))}
+          </motion.p>
+
+          <motion.p
+            data-reveal=""
             className="mt-4 max-w-[32ch] text-[15px] leading-[1.62] tracking-[-0.005em] text-muted sm:max-w-[34ch] sm:text-[16.5px]"
             initial={reduce ? undefined : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
