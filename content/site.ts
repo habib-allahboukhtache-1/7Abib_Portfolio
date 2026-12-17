@@ -643,5 +643,14 @@ export const platformGroups: SkillGroup[] = [
   {
     label: "Email & notifications",
     items: [{ name: "Resend", icon: "resend" }],
+  },
+  {
+    label: "APIs & development",
+    items: [
+      { name: "GitHub", icon: "github" },
+      { name: "GitLab", icon: "gitlab" },
+      { name: "Postman", icon: "postman" },
+      { name: "Replit", icon: "replit" },
+    ],
   }
 ];
