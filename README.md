@@ -6,6 +6,14 @@ A premium editorial portfolio for an AI engineering student and software
 developer at ENSIA (Algeria). Dark, warm-neutral, serif-led design;
 built with Next.js (App Router), TypeScript, Tailwind CSS v4, and Motion.
 
+**🌐 Live:** [7abib-portfolio.vercel.app](https://7abib-portfolio.vercel.app)
+
+<p align="center">
+  <a href="https://7abib-portfolio.vercel.app">
+    <img src="https://7abib-portfolio.vercel.app/og.jpg" alt="Portfolio preview" width="100%" />
+  </a>
+</p>
+
 ## Run it locally
 
 ```bash
@@ -56,9 +64,12 @@ or user counts are claimed anywhere.
 
 ## Deployment
 
-Static-friendly Next.js app. Deploy anywhere Node hosting runs
-(Vercel recommended). Set `NEXT_PUBLIC_SITE_URL` to your public origin
-for canonical/Open Graph URLs.
+Deployed on [Vercel](https://7abib-portfolio.vercel.app): every push to
+`main` auto-deploys production, and other branches get preview URLs.
+The canonical origin resolves automatically from Vercel's production
+URL; when attaching a custom domain, set `NEXT_PUBLIC_SITE_URL` to it
+(`src/lib/site-url.ts`) so canonical/Open Graph/sitemap/robots URLs
+follow.
 
 ## License
 
