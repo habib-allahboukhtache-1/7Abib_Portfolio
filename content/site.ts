@@ -541,4 +541,16 @@ export type SkillGroup = {
  * as icon skills, and neither are technologies with no available
  * glyph (Groq, SendGrid, GitHub Codespaces).
  */
-export const skillGroups: SkillGroup[] = [];
+export const skillGroups: SkillGroup[] = [
+  {
+    label: "Languages",
+    items: [
+      { name: "C", icon: "c" },
+      { name: "C++", icon: "cplusplus" },
+      { name: "PHP", icon: "php" },
+      { name: "Python", icon: "python" },
+      { name: "JavaScript", icon: "javascript" },
+      { name: "TypeScript", icon: "typescript" },
+    ],
+  }
+];
