@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { projects, site } from "@content/site";
+import { alsoBuilt, projects, site } from "@content/site";
 import { ProjectPreview } from "@/components/project-preview";
 import { ArrowLeft, ArrowUpRight, Sparkle } from "@/components/ui/icons";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/reveal";
@@ -98,6 +98,41 @@ export default function ProjectsPage() {
             </Reveal>
           ))}
         </div>
+
+        <Reveal delay={0.06} className="mt-14">
+          <div className="grid gap-5 border border-line bg-canvas-raised/70 p-6 md:grid-cols-[1fr_auto] md:items-center md:p-8">
+            <div>
+              <p className="eyebrow text-[9px] text-bronze">
+                Also built — C++ / Qt desktop system
+              </p>
+              <h2 className="mt-3 font-serif text-[1.6rem] leading-tight tracking-[-0.01em] text-ink">
+                {alsoBuilt.name}
+              </h2>
+              <p className="mt-2.5 max-w-[52ch] text-[13px] leading-[1.7] text-muted">
+                {alsoBuilt.summary}
+              </p>
+              <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+                {alsoBuilt.stack.map((tech) => (
+                  <li
+                    key={tech}
+                    className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted/80"
+                  >
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <a
+              href={alsoBuilt.links.repository}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="group inline-flex h-11 items-center gap-2.5 self-start rounded-[5px] border border-line-strong/60 px-4 text-[12.5px] font-medium text-ink transition-colors hover:border-ink md:self-center"
+            >
+              View repository
+              <ArrowUpRight className="size-3.5 transition-transform duration-500 ease-out-expo group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </a>
+          </div>
+        </Reveal>
 
         <RevealGroup className="mt-14 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
           <RevealItem>
