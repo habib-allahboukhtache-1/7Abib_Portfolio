@@ -457,3 +457,12 @@ export const recognition = {
     { src: "/images/kolag-team.jpg", alt: "The KOLAG team at the ideathon" },
   ],
 } as const;
+
+export const kolag = {
+  eyebrow: "December 2026 — Ideathon, first place",
+  name: "KOLAG",
+  tagline:
+    "A proposed answer to a real campus problem — and a first-place ideathon pitch on how students could finally find university life in one place.",
+  intro:
+    "KOLAG began the way useful things do: with a problem students actually have. Information about university life — notices, opportunities, paperwork, places — is scattered across channels that were never designed to be found. Our team defined that problem, designed a response, and pitched it. The jury awarded the team first place at the December 2026 ideathon."
+} as const;
