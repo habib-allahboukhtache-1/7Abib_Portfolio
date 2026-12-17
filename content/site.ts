@@ -238,7 +238,6 @@ export const projects: Project[] = [
     links: {
       repository: "https://github.com/habib-allahboukhtache-1/locally",
     },
-  }
   },
   {
     slug: "codeline",
@@ -320,7 +319,6 @@ export const projects: Project[] = [
       repository: "https://github.com/habib-allahboukhtache-1/CodeLine",
       live: "https://code-line-gamma.vercel.app",
     },
-  }
   },
   {
     slug: "job-hunter",
@@ -404,8 +402,7 @@ export const projects: Project[] = [
       repository: "https://github.com/habib-allahboukhtache-1/Job-Hunter",
       live: "https://job-hunter-psi-three.vercel.app/",
     },
-  }
-  }
+  },
 ];
 
 /**
@@ -533,14 +530,6 @@ export type SkillGroup = {
  * as icon skills, and neither are technologies with no available
  * glyph (Groq, SendGrid, GitHub Codespaces).
  */
-
-/**
- * Skills shown with their icons. Only technologies with a real,
- * recognisable icon appear here — concepts without one (e.g. deep
- * learning, RAG, prompt engineering) are deliberately not listed
- * as icon skills, and neither are technologies with no available
- * glyph (Groq, SendGrid, GitHub Codespaces).
- */
 export const skillGroups: SkillGroup[] = [
   {
     label: "Languages",
@@ -623,7 +612,7 @@ export const skillGroups: SkillGroup[] = [
       { name: "Railway", icon: "railway" },
       { name: "GitHub Pages", icon: "githubpages" },
     ],
-  }
+  },
 ];
 
 /**
@@ -676,7 +665,7 @@ export const platformGroups: SkillGroup[] = [
   {
     label: "Automation",
     items: [{ name: "n8n", icon: "n8n" }],
-  }
+  },
 ];
 
 export const approach = [
