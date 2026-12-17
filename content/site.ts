@@ -250,6 +250,28 @@ export const projects: Project[] = [
     problem:
       "An online judge has to execute code it cannot trust, then tell the author exactly what happened — quickly and readably. Doing that safely means the execution environment, the database permissions, and the feedback loop all have to be designed together, not bolted on.",
     overview:
-      "CodeLine is a full-stack competitive programming platform. Problems are mapped across topic constellations you can rotate and explore; solutions are written in a Monaco-powered workbench with persistent drafts and streamed verdicts; timed contests run with live standings. Submissions in Python 3, C++ (GCC 12), Java (JDK 21), and JavaScript (Node 20) execute per test case in hardened Docker containers. The platform runs on a zero-dollar stack: Vercel for the web app, Supabase for Postgres, Auth and Realtime, and GitHub Actions as the on-demand judge runner."
+      "CodeLine is a full-stack competitive programming platform. Problems are mapped across topic constellations you can rotate and explore; solutions are written in a Monaco-powered workbench with persistent drafts and streamed verdicts; timed contests run with live standings. Submissions in Python 3, C++ (GCC 12), Java (JDK 21), and JavaScript (Node 20) execute per test case in hardened Docker containers. The platform runs on a zero-dollar stack: Vercel for the web app, Supabase for Postgres, Auth and Realtime, and GitHub Actions as the on-demand judge runner.",
+    architecture: [
+      {
+        title: "Browser workbench",
+        body: "Next.js 16 App Router frontend with the Monaco editor. Submissions enter the queue as QUEUED; verdicts stream back over Supabase Realtime.",
+      },
+      {
+        title: "Submission queue",
+        body: "Postgres holds problems, submissions, and standings behind Row-Level Security. A POST to /api/judge dispatches via repository_dispatch.",
+      },
+      {
+        title: "Judge worker",
+        body: "A Node.js + TypeScript worker (locally or in GitHub Actions) claims submissions over RPC, compiles, and executes each test case in its own container.",
+      },
+      {
+        title: "Hardened sandboxes",
+        body: "Per-language Docker images: --network=none, read-only root filesystem, bounded /tmp, memory bound to its swap limit, one CPU, a PID limit, all capabilities dropped, non-root sandbox user.",
+      },
+      {
+        title: "Verdicts & standings",
+        body: "AC / WA / TLE / MLE / CE / RE results and contest standings are written back to Postgres and pushed to browsers in real time.",
+      },
+    ]
   }
 ];
