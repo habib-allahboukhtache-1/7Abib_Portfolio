@@ -299,6 +299,27 @@ export const projects: Project[] = [
         response:
           "The worker runs on demand: /api/judge dispatches a GitHub Actions run that claims queued work, executes it, and exits — zero dollars a month.",
       },
-    ]
+    ],
+    notes: [
+      "An editor surface that stays out of the way.",
+      "Judge feedback designed to be read, not decoded.",
+      "Security treated as part of the product, not the plumbing.",
+    ],
+    stack: [
+      "Next.js 16 (App Router)",
+      "TypeScript",
+      "Supabase (Postgres, Auth, Realtime, RLS)",
+      "Docker sandboxes (Python 3 · C++ GCC 12 · Java JDK 21 · Node 20)",
+      "GitHub Actions judge runner",
+      "Monaco Editor",
+    ],
+    stackShort: ["Next.js", "TypeScript", "Supabase Postgres", "Docker"],
+    accent: "#78a9ff",
+    accentSoft: "#152238",
+    links: {
+      repository: "https://github.com/habib-allahboukhtache-1/CodeLine",
+      live: "https://code-line-gamma.vercel.app",
+    },
+  }
   }
 ];
