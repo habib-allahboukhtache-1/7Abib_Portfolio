@@ -181,6 +181,13 @@ export const projects: Project[] = [
         title: "IDE sidecar",
         body: "A small local server (127.0.0.1) providing the node-pty terminal behind xterm.js and the preview manager that detects dev servers and polls for readiness.",
       },
+    ],
+    decisions: [
+      "Everything binds to 127.0.0.1, guarded by a session token and Origin / Host checks — a local tool should not become a local network service by accident.",
+      "File tools are symlink-jailed to the chosen workspace, and every mutating command passes through an explicit approval card before it runs.",
+      "Work happens in checkpoints: the agent snapshots the workspace before a task, so a bad edit is one click from undone.",
+      "Provider adapters instead of opinions — Ollama, LM Studio, llama.cpp and other OpenAI-compatible endpoints are discovered and verified, not hard-coded.",
+      "The editor is Monaco with real `tsc --noEmit` and ESLint diagnostics surfaced in a Problems panel, because an agent you cannot verify is a liability.",
     ]
   }
 ];
