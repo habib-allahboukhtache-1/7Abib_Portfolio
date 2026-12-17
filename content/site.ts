@@ -272,6 +272,13 @@ export const projects: Project[] = [
         title: "Verdicts & standings",
         body: "AC / WA / TLE / MLE / CE / RE results and contest standings are written back to Postgres and pushed to browsers in real time.",
       },
+    ],
+    decisions: [
+      "Zero network in the sandbox (--network=none) and a read-only root filesystem — submitted code gets compute, nothing else.",
+      "Resource limits as security controls: --memory matched to --memory-swap (no swap escape), --cpus=1, --pids-limit=64 against fork bombs, a 64 KB output cap, all capabilities dropped, no-new-privileges, and an external wall-clock kill.",
+      "Row-Level Security across the Postgres tables, so hidden test cases stay hidden, roles cannot be escalated from the client, and standings cannot be spoofed by editing a row.",
+      "Database-first queue discipline: a cooldown and a cap on active jobs per user keep one client from flooding the judge.",
+      "GitHub Actions in drain mode as the judge fleet — a $0, always-available worker instead of a server that must be babysat.",
     ]
   }
 ];
