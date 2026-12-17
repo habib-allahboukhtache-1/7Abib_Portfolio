@@ -327,6 +327,10 @@ export const projects: Project[] = [
     name: "Job Hunter",
     tagline: "Automated job & internship discovery — collect, dedupe, score, deliver.",
     summary:
-      "A pipeline that collects roles from APIs, RSS, and Hacker News every six hours, scores them against your profile, and emails you only the matches worth opening."
+      "A pipeline that collects roles from APIs, RSS, and Hacker News every six hours, scores them against your profile, and emails you only the matches worth opening.",
+    problem:
+      "Job hunting across fifteen boards means refreshing the same broken search over and over, then losing track of what you applied to. Job Hunter inverts the flow: the machine does the refreshing, deduplication, and first-pass ranking — you do the deciding.",
+    overview:
+      "Job Hunter is a full-stack automated discovery platform. Every six hours — or on demand with Scan Now — its backend collects real listings from JSON APIs, RSS feeds, and Hacker News, normalizes them into one schema, and extracts technologies from the text. Duplicate postings of the same role across boards are merged by fuzzy matching on title and company, keeping every source URL. Each opportunity is then scored 0–100% against your profile with configurable weights for technologies, keywords, location, and experience level. Matches land in a dashboard where every role moves through Found → Saved → Applied → Interview → Rejected / Accepted, and top un-notified matches are compiled into an emailed digest — each job emailed once, never twice."
   }
 ];
