@@ -1,6 +1,10 @@
 import { Hero } from "@/components/sections/hero";
 import { SelectedWork } from "@/components/sections/selected-work";
+import { Recognition } from "@/components/sections/recognition";
 import { About } from "@/components/sections/about";
+import { Skills } from "@/components/sections/skills";
+import { Approach } from "@/components/sections/approach";
+import { Journey } from "@/components/sections/journey";
 import { Contact } from "@/components/sections/contact";
 import { site } from "@content/site";
 
@@ -28,6 +32,7 @@ export default function HomePage() {
       "Python",
       "C++",
     ],
+    award: "First-place team winner, December 2026 ideathon (KOLAG)",
   };
 
   return (
@@ -38,7 +43,11 @@ export default function HomePage() {
       />
       <Hero />
       <SelectedWork />
+      <Recognition />
       <About />
+      <Skills />
+      <Approach />
+      <Journey />
       <Contact />
     </>
   );
