@@ -110,3 +110,38 @@ export function Mail({ className, ...props }: IconProps) {
   );
 }
 
+export function Database({ className, ...props }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} {...base} {...props}>
+      <ellipse cx="12" cy="5.2" rx="7.4" ry="2.7" />
+      <path d="M4.6 5.2v13.6c0 1.5 3.3 2.7 7.4 2.7s7.4-1.2 7.4-2.7V5.2" />
+      <path d="M4.6 12c0 1.5 3.3 2.7 7.4 2.7s7.4-1.2 7.4-2.7" />
+    </svg>
+  );
+}
+
+export function Code({ className, ...props }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} {...base} {...props}>
+      <path d="m8.2 7.4-4.8 4.6 4.8 4.6M15.8 7.4l4.8 4.6-4.8 4.6" />
+    </svg>
+  );
+}
+
+export function Layers({ className, ...props }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} {...base} {...props}>
+      <path d="m12 3.4 8.4 4.4L12 12.2 3.6 7.8 12 3.4Z" />
+      <path d="m4.4 12.4 7.6 4 7.6-4M4.4 16.6l7.6 4 7.6-4" />
+    </svg>
+  );
+}
+
+export function Globe({ className, ...props }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} {...base} {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3.2 12h17.6M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z" />
+    </svg>
+  );
+}
