@@ -482,5 +482,16 @@ export const kolag = {
       title: "What comes next",
       body: "We are exploring the possibility of developing KOLAG further through the ENSIA incubator. Exploring is the honest word: no incubation agreement has been claimed here, and none will be until there is one signed.",
     },
-  ]
+  ],
+  facts: [
+    { term: "Project", detail: "KOLAG" },
+    { term: "Achievement", detail: "First-place team winner" },
+    { term: "When", detail: "December 2026" },
+    {
+      term: "Organizer",
+      detail:
+        "Open Source Club — University of Algiers 1, with BrainerX (BrainerXtour)",
+    },
+    { term: "Status", detail: "Concept & pitch — ENSIA incubator being explored" },
+  ],
 } as const;
