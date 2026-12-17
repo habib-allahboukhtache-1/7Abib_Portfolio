@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------ */
+/*  Design tokens                                                      */
+/* ------------------------------------------------------------------ */
+
+:root {
+  color-scheme: light;
+
+  --canvas: #f5f2eb;
+  --canvas-raised: #faf8f2;
+  --surface: #e5e0d6;
+  --ink: #252522;
+  --ink-soft: #45453f;
+  /* Reference taupe swatch. `--muted` is its darker, AA-contrast variant
+     used wherever the taupe carries body copy on ivory. */
+  --taupe: #858276;
+  --muted: #6b685e;
+  --body: #5f5c52;
+  --bronze: #a18a68;
+  --bronze-soft: #c4b193;
+  --line: rgb(37 37 34 / 0.13);
+  --line-strong: rgb(37 37 34 / 0.26);
+  --card: #1b1b18;
+  --card-soft: #232320;
+  --shadow: 0 24px 60px -32px rgb(37 37 34 / 0.35);
+}
