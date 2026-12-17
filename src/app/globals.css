@@ -27,3 +27,22 @@
   --card-soft: #232320;
   --shadow: 0 24px 60px -32px rgb(37 37 34 / 0.35);
 }
+
+.dark {
+  color-scheme: dark;
+
+  --canvas: #131310;
+  --canvas-raised: #191914;
+  --surface: #1e1e19;
+  --ink: #f1ede4;
+  --ink-soft: #d6d1c5;
+  --muted: #928d7f;
+  --body: #b7b2a6;
+  --bronze: #c0a780;
+  --bronze-soft: #8f7a5c;
+  --line: rgb(241 237 228 / 0.13);
+  --line-strong: rgb(241 237 228 / 0.28);
+  --card: #1c1c18;
+  --card-soft: #23231e;
+  --shadow: 0 24px 60px -32px rgb(0 0 0 / 0.75);
+}
