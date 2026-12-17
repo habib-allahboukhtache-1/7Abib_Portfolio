@@ -664,5 +664,13 @@ export const platformGroups: SkillGroup[] = [
       { name: "Google Colab", icon: "googlecolab" },
       { name: "Kaggle", icon: "kaggle" },
     ],
+  },
+  {
+    label: "Design & project management",
+    items: [
+      { name: "Figma", icon: "figma" },
+      { name: "Canva", icon: "canva" },
+      { name: "Linear", icon: "linear" },
+    ],
   }
 ];
