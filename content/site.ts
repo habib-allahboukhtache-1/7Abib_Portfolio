@@ -331,6 +331,28 @@ export const projects: Project[] = [
     problem:
       "Job hunting across fifteen boards means refreshing the same broken search over and over, then losing track of what you applied to. Job Hunter inverts the flow: the machine does the refreshing, deduplication, and first-pass ranking — you do the deciding.",
     overview:
-      "Job Hunter is a full-stack automated discovery platform. Every six hours — or on demand with Scan Now — its backend collects real listings from JSON APIs, RSS feeds, and Hacker News, normalizes them into one schema, and extracts technologies from the text. Duplicate postings of the same role across boards are merged by fuzzy matching on title and company, keeping every source URL. Each opportunity is then scored 0–100% against your profile with configurable weights for technologies, keywords, location, and experience level. Matches land in a dashboard where every role moves through Found → Saved → Applied → Interview → Rejected / Accepted, and top un-notified matches are compiled into an emailed digest — each job emailed once, never twice."
+      "Job Hunter is a full-stack automated discovery platform. Every six hours — or on demand with Scan Now — its backend collects real listings from JSON APIs, RSS feeds, and Hacker News, normalizes them into one schema, and extracts technologies from the text. Duplicate postings of the same role across boards are merged by fuzzy matching on title and company, keeping every source URL. Each opportunity is then scored 0–100% against your profile with configurable weights for technologies, keywords, location, and experience level. Matches land in a dashboard where every role moves through Found → Saved → Applied → Interview → Rejected / Accepted, and top un-notified matches are compiled into an emailed digest — each job emailed once, never twice.",
+    architecture: [
+      {
+        title: "Collection",
+        body: "Pluggable collectors for JSON APIs, RSS feeds, and Hacker News pull raw listings into one pipeline on a six-hour schedule (node-cron) or on demand.",
+      },
+      {
+        title: "Normalization",
+        body: "Listings are mapped into a unified schema and run through a technology / keyword extractor, so unlike boards become comparable records.",
+      },
+      {
+        title: "Deduplication",
+        body: "Normalized titles and companies are fuzzy-matched (string-similarity) to merge the same role posted on several boards — source URLs are preserved, not discarded.",
+      },
+      {
+        title: "Ranking",
+        body: "A weighted, configurable scorer (technologies, keywords, location, experience) assigns each job a 0–100% match per user profile, with instant re-matching when a profile is saved.",
+      },
+      {
+        title: "Storage & delivery",
+        body: "Supabase Postgres via Prisma, protected by Row-Level Security and JWT checks in Express. Top matches go out as Resend email digests; the React dashboard reads the same ranked data.",
+      },
+    ]
   }
 ];
