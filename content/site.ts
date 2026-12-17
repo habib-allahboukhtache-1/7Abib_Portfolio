@@ -423,3 +423,37 @@ export const alsoBuilt = {
       "https://github.com/habib-allahboukhtache-1/ensia-dorm-management",
   },
 } as const;
+
+export const recognition = {
+  label: "Recognition",
+  headingTop: "Ideathon",
+  headingAccent: "winner.",
+  title: "First-place team winner — KOLAG",
+  project: "KOLAG",
+  date: "December 2026",
+  edition: "Ideathon — first place",
+  organizer:
+    "Open Source Club — University of Algiers 1, with BrainerX (BrainerXtour program)",
+  body: [
+    "Our team set out to solve a university-related problem: students lose time and information moving between scattered services, notices, and paperwork. KOLAG is our proposed answer — a single place where campus life is organized for students instead of discovered by accident.",
+    "Over the ideathon we identified the problem, shaped the solution, built the presentation, and pitched it to the jury. The team took first place.",
+    "We are now exploring whether KOLAG can grow further through the ENSIA incubator. That door is open, not yet walked through — this page will say so plainly until it changes.",
+  ],
+  milestones: [
+    { term: "Problem", detail: "A university-related problem, identified with students in mind" },
+    { term: "Work", detail: "Solution design, presentation, and pitch — as a team" },
+    { term: "Result", detail: "First place, December 2026" },
+    { term: "Next", detail: "Exploring development through the ENSIA incubator" },
+  ],
+  link: { label: "Read the KOLAG page", href: "/kolag" },
+  /**
+   * EVENT PHOTOGRAPHS — drop the team / pitch photos at these paths:
+   *   public/images/kolag-pitch.jpg   (presentation moment)
+   *   public/images/kolag-team.jpg    (team / award moment)
+   * Until they exist, the section shows an elegant placeholder frame.
+   */
+  photos: [
+    { src: "/images/kolag-pitch.jpg", alt: "The KOLAG team presenting at the ideathon" },
+    { src: "/images/kolag-team.jpg", alt: "The KOLAG team at the ideathon" },
+  ],
+} as const;
