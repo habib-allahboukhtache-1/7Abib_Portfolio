@@ -742,3 +742,11 @@ export const principles = [
     body: "The difference between working and worth using lives in the edges: transitions, empty states, and the way a page responds.",
   },
 ];
+
+export const contact = {
+  label: "Contact",
+  headingTop: "Let's build",
+  headingAccent: "something",
+  headingBottom: "worth using.",
+  body: "I'm always open to a good conversation about software, AI, or an idea you're working on. The fastest way to reach me is a direct message.",
+};
