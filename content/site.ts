@@ -239,5 +239,13 @@ export const projects: Project[] = [
       repository: "https://github.com/habib-allahboukhtache-1/locally",
     },
   }
+  },
+  {
+    slug: "codeline",
+    name: "CodeLine",
+    tagline:
+      "A competitive programming platform with a hardened, multi-language Docker judge.",
+    summary:
+      "Explore problems on a constellation map, write in a Monaco workbench, and submit to a judge that runs untrusted code in isolated Docker sandboxes."
   }
 ];
