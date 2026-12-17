@@ -632,4 +632,12 @@ export const skillGroups: SkillGroup[] = [
  * readable. (Supabase / Firebase also provide auth; they are
  * listed once, under Databases.)
  */
-export const platformGroups: SkillGroup[] = [];
+export const platformGroups: SkillGroup[] = [
+  {
+    label: "Authentication",
+    items: [
+      { name: "Clerk", icon: "clerk" },
+      { name: "Auth0", icon: "auth0" },
+    ],
+  }
+];
