@@ -672,5 +672,9 @@ export const platformGroups: SkillGroup[] = [
       { name: "Canva", icon: "canva" },
       { name: "Linear", icon: "linear" },
     ],
+  },
+  {
+    label: "Automation",
+    items: [{ name: "n8n", icon: "n8n" }],
   }
 ];
