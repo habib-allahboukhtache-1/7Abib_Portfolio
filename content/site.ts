@@ -188,6 +188,32 @@ export const projects: Project[] = [
       "Work happens in checkpoints: the agent snapshots the workspace before a task, so a bad edit is one click from undone.",
       "Provider adapters instead of opinions — Ollama, LM Studio, llama.cpp and other OpenAI-compatible endpoints are discovered and verified, not hard-coded.",
       "The editor is Monaco with real `tsc --noEmit` and ESLint diagnostics surfaced in a Problems panel, because an agent you cannot verify is a liability.",
+    ],
+    challenges: [
+      {
+        challenge:
+          "Local runtimes are heterogeneous — different endpoints, capabilities, and failure modes. The Models page has to discover what is actually installed and report size, quantization, context length, and tool-calling support honestly.",
+        response:
+          "Auto-discovery with capability checks and a verify step per provider, so the UI only offers what the running runtime can actually do.",
+      },
+      {
+        challenge:
+          "Streaming a local model feels dead without feedback. Users need to know whether the machine is thinking, how fast, and how much context remains.",
+        response:
+          "Live telemetry in the interface: tokens per second, time to first token, elapsed time, and a context-window usage meter, alongside collapsible reasoning blocks.",
+      },
+      {
+        challenge:
+          "An agent that edits files and runs commands is powerful precisely where it is dangerous. Safety cannot be a settings page afterthought.",
+        response:
+          "Approval cards for commands, jailed file tools, pre-task checkpoints with one-click undo, and diff review before changes land.",
+      },
+      {
+        challenge:
+          "A browser IDE needs a real terminal and a real preview server — neither exists in a plain Next.js process.",
+        response:
+          "A dedicated IDE sidecar on 127.0.0.1 handles the PTY WebSocket terminal and preview detection (Next.js, Vite, static, custom servers) with readiness polling and error capture.",
+      },
     ]
   }
 ];
