@@ -520,3 +520,25 @@ export const about = {
   image: "/images/portrait.jpg",
   imageAlt: "Portrait of Habib Allah Boukhtache",
 };
+
+export type SkillGroup = {
+  label: string;
+  items: { name: string; icon: TechIcon }[];
+};
+
+/**
+ * Skills shown with their icons. Only technologies with a real,
+ * recognisable icon appear here — concepts without one (e.g. deep
+ * learning, RAG, prompt engineering) are deliberately not listed
+ * as icon skills, and neither are technologies with no available
+ * glyph (Groq, SendGrid, GitHub Codespaces).
+ */
+
+/**
+ * Skills shown with their icons. Only technologies with a real,
+ * recognisable icon appear here — concepts without one (e.g. deep
+ * learning, RAG, prompt engineering) are deliberately not listed
+ * as icon skills, and neither are technologies with no available
+ * glyph (Groq, SendGrid, GitHub Codespaces).
+ */
+export const skillGroups: SkillGroup[] = [];
