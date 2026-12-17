@@ -589,5 +589,16 @@ export const skillGroups: SkillGroup[] = [
       { name: "NumPy", icon: "numpy" },
       { name: "pandas", icon: "pandas" },
     ],
+  },
+  {
+    label: "Databases",
+    items: [
+      { name: "MySQL", icon: "mysql" },
+      { name: "PostgreSQL", icon: "postgresql" },
+      { name: "SQLite", icon: "sqlite" },
+      { name: "Oracle Database", icon: "oracle" },
+      { name: "Supabase", icon: "supabase" },
+      { name: "Firebase", icon: "firebase" },
+    ],
   }
 ];
