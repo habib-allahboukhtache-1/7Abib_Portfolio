@@ -159,6 +159,28 @@ export const projects: Project[] = [
     problem:
       "Most AI tooling sends your code, prompts, and project context to someone else's server. Locally starts from the opposite assumption: the model, the workspace, and the files should live on the same machine, under your control — with no API key and no telemetry between you and the work.",
     overview:
-      "Locally connects to your local LLM runtimes — Ollama, LM Studio, llama.cpp, GPT4All, text-generation-webui, or any OpenAI-compatible local endpoint — and gives you two integrated workspaces behind one shared core. Locally Chat offers fast streaming conversations with collapsible reasoning blocks, live tokens-per-second and time-to-first-token telemetry, a context usage meter, message branching on edit, model switching, a command palette, and local SQLite history. Locally IDE is an agentic code workspace for any local folder: a Monaco editor with real TypeScript and ESLint diagnostics, an integrated terminal, auto-detected live app preview, task cards, diff review, and one-click checkpoints before the agent touches anything."
+      "Locally connects to your local LLM runtimes — Ollama, LM Studio, llama.cpp, GPT4All, text-generation-webui, or any OpenAI-compatible local endpoint — and gives you two integrated workspaces behind one shared core. Locally Chat offers fast streaming conversations with collapsible reasoning blocks, live tokens-per-second and time-to-first-token telemetry, a context usage meter, message branching on edit, model switching, a command palette, and local SQLite history. Locally IDE is an agentic code workspace for any local folder: a Monaco editor with real TypeScript and ESLint diagnostics, an integrated terminal, auto-detected live app preview, task cards, diff review, and one-click checkpoints before the agent touches anything.",
+    architecture: [
+      {
+        title: "Browser workspace",
+        body: "Home, Chat (/chat), IDE (/ide), and Models (/models) in a Next.js App Router interface — one shared core behind both workspaces.",
+      },
+      {
+        title: "Local API boundary",
+        body: "Next.js API routes bound to 127.0.0.1. Provider adapters talk to whatever local runtime you run; there is no hosted inference layer in between.",
+      },
+      {
+        title: "Persistence",
+        body: "Prisma ORM over a local SQLite database holding conversations, workspaces, tasks, and checkpoints.",
+      },
+      {
+        title: "Agent runner",
+        body: "Native tool calling (list, read, search, edit, create, delete, run_command, open_preview) over sandboxed file tools, with diagnostics and checkpoint / undo around every task.",
+      },
+      {
+        title: "IDE sidecar",
+        body: "A small local server (127.0.0.1) providing the node-pty terminal behind xterm.js and the preview manager that detects dev servers and polls for readiness.",
+      },
+    ]
   }
 ];
