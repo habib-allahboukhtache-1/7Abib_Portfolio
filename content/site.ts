@@ -321,5 +321,12 @@ export const projects: Project[] = [
       live: "https://code-line-gamma.vercel.app",
     },
   }
+  },
+  {
+    slug: "job-hunter",
+    name: "Job Hunter",
+    tagline: "Automated job & internship discovery — collect, dedupe, score, deliver.",
+    summary:
+      "A pipeline that collects roles from APIs, RSS, and Hacker News every six hours, scores them against your profile, and emails you only the matches worth opening."
   }
 ];
