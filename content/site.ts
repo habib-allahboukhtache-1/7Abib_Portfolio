@@ -148,4 +148,13 @@ export const hero = {
   copyright: `© ${new Date().getFullYear()}`,
 };
 
-export const projects: Project[] = [];
+export const projects: Project[] = [
+  {
+    slug: "locally",
+    name: "Locally",
+    tagline:
+      "A privacy-first local AI workspace — streaming chat and an agentic IDE on your own hardware.",
+    summary:
+      "A local-first AI environment: streaming chat and an agentic IDE that run entirely on your machine, with no cloud calls or API keys required."
+  }
+];
