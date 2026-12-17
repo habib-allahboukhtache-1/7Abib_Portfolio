@@ -464,5 +464,23 @@ export const kolag = {
   tagline:
     "A proposed answer to a real campus problem — and a first-place ideathon pitch on how students could finally find university life in one place.",
   intro:
-    "KOLAG began the way useful things do: with a problem students actually have. Information about university life — notices, opportunities, paperwork, places — is scattered across channels that were never designed to be found. Our team defined that problem, designed a response, and pitched it. The jury awarded the team first place at the December 2026 ideathon."
+    "KOLAG began the way useful things do: with a problem students actually have. Information about university life — notices, opportunities, paperwork, places — is scattered across channels that were never designed to be found. Our team defined that problem, designed a response, and pitched it. The jury awarded the team first place at the December 2026 ideathon.",
+  sections: [
+    {
+      title: "The problem",
+      body: "A university-related problem, identified by our team: students lose time — and miss opportunities — because campus information lives in fragments. Nothing below this line is a claim about a launched product; KOLAG at this stage is a designed proposal, presented and defended in the room.",
+    },
+    {
+      title: "The proposal",
+      body: "KOLAG brings the essentials of student life into one organized place, so finding something depends on searching once rather than asking around. The concept was developed as a full product story — problem, solution, and presentation — ready to be built, not yet built.",
+    },
+    {
+      title: "The pitch",
+      body: "We prepared a presentation and pitched it live. The team took first place in the December 2026 ideathon, organized by the Open Source Club of the University of Algiers 1 in partnership with BrainerX, through its BrainerXtour program.",
+    },
+    {
+      title: "What comes next",
+      body: "We are exploring the possibility of developing KOLAG further through the ENSIA incubator. Exploring is the honest word: no incubation agreement has been claimed here, and none will be until there is one signed.",
+    },
+  ]
 } as const;
