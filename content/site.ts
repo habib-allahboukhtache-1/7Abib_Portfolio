@@ -506,5 +506,17 @@ export const about = {
   body: [
     "I like building software, exploring how AI systems work, and learning the craft of making interfaces that feel considered rather than assembled.",
     "Most of what I know comes from building: a local-first AI workspace, an online judge, an automated job-discovery pipeline, and a C++ desktop system — projects that each taught me something a lecture alone would not have.",
-  ]
+  ],
+  longBody: [
+    "I study Artificial Intelligence Engineering at ENSIA in Algeria, and I spend a disproportionate amount of my time building things outside the curriculum. Locally taught me how local inference and agentic tooling fit together. CodeLine taught me that executing untrusted code is a security problem first and a feature second. Job Hunter taught me that automation is only useful when it decides what not to show you. A C++ dormitory system taught me how much discipline a layered architecture buys you when the code gets real.",
+    "Interested in software engineering, artificial intelligence, and useful digital products — I am, in that order and all at once. The goal is not to add more. It is to make what remains feel inevitable.",
+  ],
+  link: { label: "Know more about me", href: "/about" },
+  /**
+   * PORTRAIT — replace this file with your photograph:
+   *   public/images/portrait.jpg
+   * The arch component crops it naturally (object-cover, top-weighted).
+   */
+  image: "/images/portrait.jpg",
+  imageAlt: "Portrait of Habib Allah Boukhtache",
 };
