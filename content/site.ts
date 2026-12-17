@@ -552,5 +552,17 @@ export const skillGroups: SkillGroup[] = [
       { name: "JavaScript", icon: "javascript" },
       { name: "TypeScript", icon: "typescript" },
     ],
+  },
+  {
+    label: "Frontend development",
+    items: [
+      { name: "HTML5", icon: "html5" },
+      { name: "CSS3", icon: "css3" },
+      { name: "React", icon: "react" },
+      { name: "Next.js", icon: "nextdotjs" },
+      { name: "Three.js", icon: "threedotjs" },
+      { name: "Tailwind CSS", icon: "tailwindcss" },
+      { name: "Bootstrap", icon: "bootstrap" },
+    ],
   }
 ];
