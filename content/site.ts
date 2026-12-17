@@ -678,3 +678,26 @@ export const platformGroups: SkillGroup[] = [
     items: [{ name: "n8n", icon: "n8n" }],
   }
 ];
+
+export const approach = [
+  {
+    index: "01",
+    title: "Understand",
+    body: "Understand the problem before choosing a technology. Most wrong turns in software are made in the first hour, before a line of code exists.",
+  },
+  {
+    index: "02",
+    title: "Architect",
+    body: "Design clear systems with thoughtful boundaries and decisions — layers that keep concerns separate, so change stays local and cheap.",
+  },
+  {
+    index: "03",
+    title: "Build",
+    body: "Turn ideas into usable, reliable products. Working is the baseline; finished is the standard — edge cases, empty states, and errors included.",
+  },
+  {
+    index: "04",
+    title: "Improve",
+    body: "Iterate, test, learn, and refine. The second version is where the understanding from the first one pays off.",
+  },
+];
