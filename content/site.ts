@@ -76,6 +76,41 @@ export type TechIcon =
   | "linear"
   | "n8n";
 
+export type ArchitectureStep = { title: string; body: string };
+
+export type Challenge = { challenge: string; response: string };
+
+export type Project = {
+  slug: string;
+  name: string;
+  /** Short line used on cards. */
+  tagline: string;
+  /** One-line description used on cards and archive. */
+  summary: string;
+  /** The problem the product addresses. */
+  problem?: string;
+  /** Product overview paragraph(s). */
+  overview?: string;
+  /** Technical architecture, in reading order. */
+  architecture?: ArchitectureStep[];
+  /** Engineering decisions worth calling out. */
+  decisions?: string[];
+  /** Challenges encountered and how they were handled. */
+  challenges?: Challenge[];
+  /** Design / product notes (short). */
+  notes?: string[];
+  /** Full stack, as documented in the repository. */
+  stack: string[];
+  /** Short stack shown on cards. */
+  stackShort: string[];
+  accent: string;
+  accentSoft: string;
+  links?: {
+    repository?: string;
+    live?: string;
+  };
+};
+
 export const site = {
   name: "Habib Allah Boukhtache",
   firstName: "Habib Allah",
