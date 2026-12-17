@@ -652,5 +652,17 @@ export const platformGroups: SkillGroup[] = [
       { name: "Postman", icon: "postman" },
       { name: "Replit", icon: "replit" },
     ],
+  },
+  {
+    label: "AI platforms",
+    items: [
+      { name: "Claude", icon: "anthropic" },
+      { name: "OpenAI", icon: "openai" },
+      { name: "OpenRouter", icon: "openrouter" },
+      { name: "Replicate", icon: "replicate" },
+      { name: "Ollama", icon: "ollama" },
+      { name: "Google Colab", icon: "googlecolab" },
+      { name: "Kaggle", icon: "kaggle" },
+    ],
   }
 ];
