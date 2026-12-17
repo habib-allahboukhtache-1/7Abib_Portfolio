@@ -639,5 +639,9 @@ export const platformGroups: SkillGroup[] = [
       { name: "Clerk", icon: "clerk" },
       { name: "Auth0", icon: "auth0" },
     ],
+  },
+  {
+    label: "Email & notifications",
+    items: [{ name: "Resend", icon: "resend" }],
   }
 ];
