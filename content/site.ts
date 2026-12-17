@@ -88,17 +88,17 @@ export type Project = {
   /** One-line description used on cards and archive. */
   summary: string;
   /** The problem the product addresses. */
-  problem?: string;
+  problem: string;
   /** Product overview paragraph(s). */
-  overview?: string;
+  overview: string;
   /** Technical architecture, in reading order. */
-  architecture?: ArchitectureStep[];
+  architecture: ArchitectureStep[];
   /** Engineering decisions worth calling out. */
-  decisions?: string[];
+  decisions: string[];
   /** Challenges encountered and how they were handled. */
-  challenges?: Challenge[];
+  challenges: Challenge[];
   /** Design / product notes (short). */
-  notes?: string[];
+  notes: string[];
   /** Full stack, as documented in the repository. */
   stack: string[];
   /** Short stack shown on cards. */
