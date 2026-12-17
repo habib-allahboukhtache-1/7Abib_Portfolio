@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { kolag, recognition, site } from "@content/site";
 import { RecognitionPhoto } from "@/components/recognition-photo";
@@ -87,7 +88,79 @@ export default function KolagPage() {
               caption="The pitch — December 2026"
             />
           </Reveal>
-          {/* Story sections */}
+          <Reveal delay={0.1}>
+            <RecognitionPhoto
+              src={recognition.photos[1].src}
+              alt={recognition.photos[1].alt}
+              caption="The team — ideathon winners"
+            />
+          </Reveal>
+        </div>
+        <p className="mx-auto mt-4 max-w-[62rem] text-center font-mono text-[9px] uppercase tracking-[0.16em] text-muted/60">
+          Drop event photographs at public/images/kolag-pitch.jpg &amp;
+          kolag-team.jpg
+        </p>
+
+        {/* Concept visuals from the pitch materials */}
+        <Reveal delay={0.08} className="mx-auto mt-16 max-w-[62rem] md:mt-20">
+          <div className="flex items-center gap-4">
+            <span aria-hidden="true" className="h-px w-9 bg-bronze/70" />
+            <span className="eyebrow text-muted">
+              From the pitch — concept visuals
+            </span>
+          </div>
+          <p className="mt-5 max-w-[52ch] text-[13.5px] leading-[1.75] text-muted">
+            These screens were prepared for the presentation: a dashboard
+            that gathers campus life in one place, verified housing near
+            ENSIA, campus mapping, and student startup support. They are
+            design concepts for the proposal — not screenshots of a
+            launched product.
+          </p>
+          <div className="mt-9 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+            {[
+              {
+                src: "/images/kolag/cover_dashboard.png",
+                alt: "KOLAG concept dashboard — quick access to housing, learning, jobs, and clubs",
+                label: "Dashboard",
+              },
+              {
+                src: "/images/kolag/01_housing.png",
+                alt: "KOLAG concept screen for verified student housing near ENSIA",
+                label: "Smart housing",
+              },
+              {
+                src: "/images/kolag/04_map.png",
+                alt: "KOLAG concept campus map screen",
+                label: "Campus map",
+              },
+              {
+                src: "/images/kolag/11_startup.png",
+                alt: "KOLAG concept screen supporting student startups",
+                label: "Student startups",
+              },
+            ].map((visual, visualIndex) => (
+              <figure
+                key={visual.src}
+                className={visualIndex % 2 === 1 ? "lg:mt-10" : undefined}
+              >
+                <div className="group relative aspect-[27/57] w-full overflow-hidden rounded-[10px] border border-line bg-surface">
+                  <Image
+                    src={visual.src}
+                    alt={visual.alt}
+                    fill
+                    sizes="(min-width: 1024px) 240px, 46vw"
+                    className="object-cover object-top transition-transform duration-[1100ms] ease-out-expo group-hover:scale-[1.03]"
+                  />
+                </div>
+                <figcaption className="mt-3 text-center font-mono text-[9px] uppercase tracking-[0.16em] text-muted/70">
+                  {visual.label}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </Reveal>
+
+        {/* Story sections */}
         <div className="mx-auto mt-16 max-w-[46rem] pb-4 md:mt-20">
           {kolag.sections.map((section, sectionIndex) => (
             <Reveal
