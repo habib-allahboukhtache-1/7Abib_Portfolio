@@ -119,7 +119,7 @@ export const site = {
   school: "ENSIA",
   location: "Algeria",
   description:
-    "AI engineering student and software developer at ENSIA, building products worth using — Locally, CodeLine, Job Hunter.",
+    "AI engineering student and software developer at ENSIA, building products worth using — DataLens, Locally, CodeLine, Job Hunter.",
   email: "habib-allah.boukhtache@ensia.edu.dz",
   links: {
     github: "https://github.com/habib-allahboukhtache-1",
@@ -149,6 +149,114 @@ export const hero = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: "datalens",
+    name: "DataLens",
+    tagline:
+      "A self-hosted data science workspace — profile, clean, model and question your data with an AI assistant that can only cite real computations.",
+    summary:
+      "Upload CSVs, profile them with real statistics, clean them through validated previews, train and compare ML models, and chat with a dataset-aware assistant restricted to audited read-only tools.",
+    problem:
+      "Most data-science demos stop at a notebook or a static dashboard: numbers are hard-coded, cleaning silently mutates files, ML metrics are unlabelled, and AI assistants happily invent statistics. DataLens starts from the opposite assumption — the engine is the source of truth: every figure comes from a real computation over the stored dataset, cleaning always produces a new derived dataset, evaluation is always held-out, and the assistant may only speak through validated backend tools.",
+    overview:
+      "DataLens is a full-stack, self-hosted data science workspace. Datasets are uploaded as CSV (streamed with size limits, stored under UUID names) and explored through paginated previews and a profiling engine that computes per-column statistics, data-quality indicators (missing values, duplicates, constants, high cardinality, IQR outlier candidates), exact distributions and pairwise-complete Pearson/Spearman correlations. The Cleaning Studio offers 16 validated operations, stateful validation across the pipeline, exact full-dataset preview aggregates and an atomic apply that writes a new derived dataset with provenance — the source file is never modified. The ML Laboratory trains up to six classification or regression models per experiment (scikit-learn plus optional XGBoost), fits preprocessing inside each pipeline on the training split only (leakage is proven absent by tests), and reports confusion matrices, per-class reports, paginated predictions and saved-model inference. Optional CUDA acceleration is detected at runtime and recorded per model, with CPU always available. The AI Assistant streams answers from Ollama, any OpenAI-compatible endpoint or Gemini, but every number must come from 15 validated read-only tools over the same services; it cannot run SQL, Python or touch the filesystem, and cleaning recommendations only preload operations into the studio for human review. Multi-user accounts isolate each user's datasets, experiments and conversations, backed by SQLite or PostgreSQL.",
+    architecture: [
+      {
+        title: "Framework-free engines",
+        body: "Pure-compute modules for preview, profiling (Polars + DuckDB), cleaning (16 validated operations), ML (scikit-learn/XGBoost pipelines) and compute detection return Pydantic models and know nothing about FastAPI.",
+      },
+      {
+        title: "Services and repositories",
+        body: "Thin HTTP routes delegate to services that orchestrate the engines; repositories own SQLite/PostgreSQL persistence through one compatibility adapter, with request-scoped ownership enforcing per-user isolation.",
+      },
+      {
+        title: "Next.js workspace",
+        body: "App Router frontend with TanStack Query and Apache ECharts: dataset pages, the Cleaning Studio, the ML wizard and results dashboard, compute settings/benchmarks and the streaming assistant UI.",
+      },
+      {
+        title: "AI assistant",
+        body: "A provider-neutral orchestrator (Ollama, OpenAI-compatible, Gemini) that parses tool calls defensively, re-validates them against Pydantic schemas, executes read-only DataLens tools and frames every result as untrusted data before replaying it.",
+      },
+      {
+        title: "Accounts and storage",
+        body: "Argon2id password hashing, server-side sessions (only SHA-256 token hashes stored), HttpOnly cookies, login rate limiting and CSRF origin checks; datasets, artifacts and conversations persist on disk or in PostgreSQL.",
+      },
+    ],
+    decisions: [
+      "Real statistics or nothing: the UI never computes or invents a number; the engines are the single source of truth.",
+      "Nothing destructive without a new dataset: cleaning is preview-first and always produces a derived dataset with provenance.",
+      "Leakage is a bug: imputers, scalers and encoders are fitted inside each model pipeline on the training split only, proven by dedicated tests.",
+      "The LLM is untrusted: tool arguments are re-validated by the backend, permissions are never model-decided, and there is no SQL, Python or filesystem tool.",
+      "Honest defaults: CPU works everywhere, GPU is optional, and every model records the backend that actually executed it.",
+      "A pairwise-mask matrix kernel for Pearson correlation (chunked, bounded memory) instead of per-pair dataframe construction.",
+      "Multi-user isolation enforced in repositories through the request context, so no route can forget an ownership check.",
+    ],
+    challenges: [
+      {
+        challenge:
+          "Correlation with pairwise-complete rows is O(k²) and numerically delicate; naive per-pair frames dominated profiling time.",
+        response:
+          "A chunked sufficient-statistics kernel (counts, centred sums, cross-products, squares) computes the exact pairwise Pearson matrix with NumPy BLAS and the same formula on CuPy for the GPU path, validated against the naive implementation to 1e-9.",
+      },
+      {
+        challenge:
+          "GPU acceleration on Windows is constrained: RAPIDS cuDF/cuML have no Windows wheels, so the GPU claim had to stay honest.",
+        response:
+          "Only verified runtimes are used (CUDA-built XGBoost, CuPy with pip CUDA libraries); capabilities are probed defensively, unsupported workloads fall back to CPU with a recorded reason, and benchmarks report cases where the GPU loses.",
+      },
+      {
+        challenge:
+          "Saved models must remain usable on machines without a GPU, and predictions must survive artifact corruption gracefully.",
+          response:
+          "Pipelines are pinned back to CPU before serialization, artifacts live under UUID paths with atomic writes, and missing or corrupted artifacts return a clear 409 instead of crashing.",
+      },
+      {
+        challenge:
+          "LLM tool calling differs across providers, and model output cannot be trusted with application scope.",
+        response:
+          "A provider-neutral JSON tool protocol with one repair attempt, Pydantic validation on every argument, dataset-boundary enforcement in backend code, and prompt-injection framing of all tool output on every replay.",
+      },
+    ],
+    notes: [
+      "454 backend tests (including 7 against a real PostgreSQL 16 server) and 36 frontend Vitest tests; the suite covers leakage proofs, every algorithm, auth and multi-user isolation, the full assistant stack, compute detection and a complete end-to-end journey with restart persistence.",
+      "Browser end-to-end QA (headless Chrome over CDP) with a real local Ollama model: setup, registration, streaming answers, tool activity, cleaning hand-off and responsive layouts.",
+      "Docker Compose deployment with a persistent data volume, readiness health checks, verified backup/restore archives and GitHub Actions CI.",
+      "Optional CUDA acceleration with measured benchmarks, and MIT licensed.",
+    ],
+    stack: [
+      "Next.js 15 (App Router)",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS v4",
+      "TanStack Query",
+      "Apache ECharts",
+      "FastAPI",
+      "Python 3.13",
+      "Pydantic v2",
+      "Polars",
+      "DuckDB",
+      "scikit-learn",
+      "XGBoost",
+      "NumPy",
+      "Joblib",
+      "httpx",
+      "Argon2id (argon2-cffi)",
+      "SQLite",
+      "PostgreSQL",
+      "Docker Compose",
+      "Caddy",
+      "GitHub Actions",
+      "Ollama / OpenAI-compatible / Google Gemini",
+      "pytest · Vitest",
+    ],
+    stackShort: ["Next.js", "FastAPI", "Polars + scikit-learn", "SQLite / PostgreSQL"],
+    accent: "#7c74f5",
+    accentSoft: "#2a2745",
+    links: {
+      repository: "https://github.com/habib-allahboukhtache-1/DataLens",
+      live: "https://dataworkbench-frontend.onrender.com",
+    },
+  },
   {
     slug: "locally",
     name: "Locally",

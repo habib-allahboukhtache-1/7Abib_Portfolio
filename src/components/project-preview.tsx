@@ -5,9 +5,107 @@ import type { Project } from "@content/site";
  * They are intentionally illustrative, not screenshots.
  */
 export function ProjectPreview({ slug }: { slug: Project["slug"] }) {
+  if (slug === "datalens") return <DataLensPreview />;
   if (slug === "locally") return <LocallyPreview />;
   if (slug === "codeline") return <CodeLinePreview />;
   return <JobHunterPreview />;
+}
+
+/* ------------------------------------------------------------------ */
+/*  DataLens - grounded AI data assistant                              */
+/* ------------------------------------------------------------------ */
+
+function DataLensPreview() {
+  const nav = ["Overview", "Datasets", "Analysis", "Cleaning", "ML Lab", "AI Assistant"];
+  return (
+    <div className="flex h-full w-full bg-[#faf9f7] font-sans text-[#1c2333]">
+      <aside className="flex w-[26%] min-w-[72px] flex-col bg-[#1c2333] px-2 py-2.5">
+        <div className="flex items-center gap-1">
+          <span className="grid size-[12px] place-items-center rounded-[3px] bg-[#7c74f5]">
+            <span className="size-[4px] rounded-[1px] bg-white" />
+          </span>
+          <span className="text-[6.6px] font-semibold tracking-[-0.01em] text-white">DataLens</span>
+        </div>
+        <div className="mt-3.5 space-y-[3px]">
+          {nav.map((item, index) => (
+            <div
+              key={item}
+              className={`rounded-[2px] px-1.5 py-[3px] text-[5px] ${
+                index === nav.length - 1 ? "bg-white/10 text-white" : "text-white/45"
+              }`}
+            >
+              {item}
+            </div>
+          ))}
+        </div>
+        <div className="mt-auto flex items-center gap-1 px-1 text-[4px] text-white/35">
+          <span className="size-[3px] rounded-full bg-[#3ecf8e]" />
+          API online
+        </div>
+      </aside>
+
+      <div className="flex min-w-0 flex-1 flex-col p-2.5">
+        <div className="flex items-center justify-between">
+          <span className="text-[6.5px] font-semibold">AI Assistant</span>
+          <span className="rounded-[2px] border border-[#e2ded6] bg-white px-1.5 py-[2px] text-[4.4px] text-[#52627a]">
+            Ollama · qwen3:8b
+          </span>
+        </div>
+
+        <div className="mt-2 flex items-center gap-1 rounded-[2px] border border-[#e2ded6] bg-white px-1.5 py-[3px] text-[4.5px] text-[#52627a]">
+          <span className="text-[#7c74f5]">◫</span>
+          Working with: <span className="font-medium text-[#1c2333]">demo-churn.csv</span>
+        </div>
+
+        <div className="mt-2 space-y-1.5">
+          <div className="ml-auto max-w-[78%] rounded-[3px] bg-[#ecebfa] px-1.5 py-[3px] text-[4.7px] text-[#2b2a45]">
+            Which columns have missing values? Recommend cleaning.
+          </div>
+
+          <div className="flex items-center gap-1 rounded-[2px] border border-[#e2ded6] bg-white px-1.5 py-[3px] text-[4.4px]">
+            <span className="text-[#3ecf8e]">✓</span>
+            <span className="font-medium text-[#1c2333]">get_data_quality_report</span>
+            <span className="ml-auto rounded-[2px] bg-[#f1efe9] px-1 py-[0.5px] font-mono text-[3.8px] text-[#52627a]">
+              done
+            </span>
+          </div>
+
+          <div className="text-[4.7px] leading-[1.5] text-[#3a4356]">
+            usage_gb and satisfaction have missing cells. Suggested cleaning:
+          </div>
+
+          <div className="rounded-[3px] border border-[#cfcaf7] bg-[#f6f5ff] p-1.5">
+            <div className="flex items-center gap-1 text-[4px] uppercase tracking-[0.08em] text-[#7c74f5]">
+              ✦ Suggested cleaning
+            </div>
+            <div className="mt-0.5 text-[5px] font-semibold text-[#1c2333]">Missing values</div>
+            <div className="mt-0.5 text-[4.3px] text-[#52627a]">
+              Affected columns: <span className="font-mono">usage_gb</span>{" "}
+              <span className="font-mono">satisfaction</span>
+            </div>
+            <div className="mt-1 rounded-[2px] border border-[#e2ded6] bg-white px-1 py-[2.5px] font-mono text-[4px] text-[#3a4356]">
+              fill_missing · strategy=median
+            </div>
+            <div className="mt-1 flex items-center gap-1">
+              <span className="rounded-[2px] bg-[#7c74f5] px-1.5 py-[2px] text-[4.1px] font-medium text-white">
+                Review in Cleaning Studio →
+              </span>
+              <span className="rounded-[2px] border border-[#e2ded6] bg-white px-1.5 py-[2px] text-[4.1px] text-[#52627a]">
+                Reject
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-auto flex items-center gap-1 rounded-[2px] border border-[#e2ded6] bg-white px-1.5 py-[3.5px] text-[4.4px] text-[#9aa2b1]">
+          Ask about this dataset…
+          <span className="ml-auto rounded-[2px] bg-[#7c74f5] px-1.5 py-[2px] text-[4.1px] text-white">
+            Send
+          </span>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 function Dot({ className }: { className?: string }) {

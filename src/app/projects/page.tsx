@@ -8,7 +8,7 @@ import { Reveal, RevealGroup, RevealItem } from "@/components/ui/reveal";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Selected products and experiments by Habib Allah Boukhtache — Locally, CodeLine, and Job Hunter.",
+    "Selected products and experiments by Habib Allah Boukhtache — DataLens, Locally, CodeLine, and Job Hunter.",
   alternates: { canonical: "/projects" },
 };
 

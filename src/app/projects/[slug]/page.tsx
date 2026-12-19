@@ -286,6 +286,8 @@ export default async function ProjectPage({ params }: PageProps) {
                 <div className="mt-8 border-t border-line pt-5">
                   <h2 className="eyebrow text-[9px] text-muted/70">Focus</h2>
                   <p className="mt-3.5 text-[12.5px] leading-[1.7] text-ink-soft/80">
+                    {project.slug === "datalens" &&
+                      "Real statistics over real data - and an AI layer that can only cite what the engine computed."}
                     {project.slug === "locally" &&
                       "Local inference, agentic tooling, and the safety boundary around both."}
                     {project.slug === "codeline" &&
