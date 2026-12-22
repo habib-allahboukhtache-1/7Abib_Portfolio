@@ -591,6 +591,7 @@ export const projects: Project[] = [
     accentSoft: "#12291f",
     links: {
       repository: "https://github.com/habib-allahboukhtache-1/Relay",
+      live: "https://relay-habib-try.vercel.app/",
     },
   },
 ];
