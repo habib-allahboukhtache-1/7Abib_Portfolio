@@ -7,6 +7,7 @@
  *    github.com/habib-allahboukhtache-1/locally
  *    github.com/habib-allahboukhtache-1/CodeLine
  *    github.com/habib-allahboukhtache-1/Job-Hunter
+ *    github.com/habib-allahboukhtache-1/Relay
  *    github.com/habib-allahboukhtache-1/ensia-dorm-management
  *  No metrics, user counts, or unbuilt features are claimed. Interface
  *  previews across the site are hand-built illustrative studies, labelled
@@ -119,7 +120,7 @@ export const site = {
   school: "ENSIA",
   location: "Algeria",
   description:
-    "AI engineering student and software developer at ENSIA, building products worth using — DataLens, Locally, CodeLine, Job Hunter.",
+    "AI engineering student and software developer at ENSIA, building products worth using — DataLens, Locally, CodeLine, Job Hunter, Relay.",
   email: "habib-allah.boukhtache@ensia.edu.dz",
   links: {
     github: "https://github.com/habib-allahboukhtache-1",
@@ -511,6 +512,87 @@ export const projects: Project[] = [
       live: "https://job-hunter-psi-three.vercel.app/",
     },
   },
+  {
+    slug: "relay",
+    name: "Relay",
+    tagline:
+      "A distributed task processing platform — queues, workers, schedules, and workflows, with official Python and TypeScript SDKs.",
+    summary:
+      "Enqueue background jobs from Python or TypeScript, run workers against your queues, and follow every attempt, retry, and dead letter in a multi-tenant operations console.",
+    problem:
+      "Background work is where reliable products quietly break: emails that never send, reports that run twice, webhooks lost between deploys. A homegrown queue usually gets the happy path right and the crash path wrong — losing jobs when a worker dies mid-task, or duplicating them when a client retries a submission it never saw land.",
+    overview:
+      "Relay is a public, multi-user task processing platform. Anyone can sign up and gets an isolated workspace; a short onboarding checklist creates the first queue and API key, and the official relay-queue SDKs — published on PyPI and npm — enqueue jobs from application code. Independent worker processes claim jobs over outbound HTTP and report attempts back to the control plane, while schedules trigger work on a timetable, workflows compose multi-step jobs, and webhooks notify external systems. The Next.js console shows live operational state — queues, jobs, workers, logs, traces, analytics, alerts — sourced entirely from the same API applications use, with no sample data anywhere. Execution is at-least-once by design: idempotent submission, per-attempt records, leases, and fenced result writes protect the platform's state, and handlers are documented as needing to be idempotent.",
+    architecture: [
+      {
+        title: "SDKs & console",
+        body: "Python (relay-queue on PyPI, import relay_queue) and TypeScript (relay-queue on npm) SDKs enqueue and manage work; the Next.js console, landing page, and web documentation sit on the same API.",
+      },
+      {
+        title: "Control plane",
+        body: "A FastAPI service owns authentication (sessions plus scoped API keys), queue and job submission with idempotency keys, scheduling, workflows, and webhook delivery — with per-user workspace isolation enforced across every resource.",
+      },
+      {
+        title: "Durable core",
+        body: "PostgreSQL is the source of truth for queues, jobs, attempts, assignments, schedules, and deliveries. Redis carries only disposable wake-up hints and caching, so losing it slows notifications without ever losing a job.",
+      },
+      {
+        title: "Workers",
+        body: "Independent relay-worker processes register, claim jobs under a lease, execute registered handlers, and report results — a worker never imports code named by a payload, so an unknown task fails loudly instead of running arbitrary strings.",
+      },
+      {
+        title: "Follow-through",
+        body: "Every attempt, retry, and log line is persisted and visible in the console; exhausted jobs land in dead letters for inspection and replay, and webhooks record each delivery attempt.",
+      },
+    ],
+    decisions: [
+      "PostgreSQL as the source of truth, Redis as disposable acceleration only — authoritative execution state must survive a cache outage by construction.",
+      "At-least-once, said out loud: idempotent submission keys prevent duplicate jobs on client retries, leases and fenced writes stop a dead worker's late result from corrupting state, and the docs put the idempotency obligation on handlers where it belongs.",
+      "Workers execute only handlers they explicitly register. A job naming an unknown task type ends as handler_not_found — the payload never becomes code.",
+      "Multi-tenancy as schema discipline: root resources carry an owner, child records scope through joins, and isolation tests assert one signed-in user can never read or mutate another's workspace.",
+      "One package name on both registries — relay-queue — after finding relay and relay-sdk already taken on PyPI; the Python import name was aligned to match before the first release, when renaming was still free.",
+    ],
+    challenges: [
+      {
+        challenge:
+          "Turning a single-team console into a public product means every query, page, and background loop suddenly has a tenant boundary to respect — and a missed one is a data leak.",
+        response:
+          "A dedicated isolation pass scoped every root resource by owner, threaded ownership through services and webhook emission, and added tests that prove cross-tenant access fails — while platform-wide loops (reaping, scheduling) stayed deliberately cross-tenant.",
+      },
+      {
+        challenge:
+          "Workers crash mid-job. Without leases, a second worker can double-execute; without fencing, the zombie worker's late result can overwrite the recovery attempt.",
+        response:
+          "Claimed jobs carry leases and attempts are fenced: when a lease expires the job is recovered for another worker, and stale writers cannot complete a job they no longer own.",
+      },
+      {
+        challenge:
+          "Shipping the SDKs meant fighting two registries at once: the obvious PyPI name already belonged to another company, and npm's staged publishing holds a new package in quarantine while it scans.",
+        response:
+          "Renamed before first publish so distribution and import names line up on both ecosystems, published under accounts with 2FA enabled, and verified clean-environment installs (pip install relay-queue, npm install relay-queue) before calling either live.",
+      },
+    ],
+    notes: [
+      "A quiet, dark operations console — density where operators need it, nothing decorative.",
+      "Code-first marketing: the landing page shows the install command and a real enqueue snippet above the fold.",
+      "Metrics in the product are always live API data; the overview refuses demonstration numbers.",
+    ],
+    stack: [
+      "FastAPI (Python control plane)",
+      "PostgreSQL (source of truth) · Redis (wake-up hints)",
+      "Next.js 16 console, landing page & docs",
+      "Python SDK — relay-queue on PyPI",
+      "TypeScript SDK — relay-queue on npm",
+      "Docker Compose",
+      "Pytest · Playwright · Vitest",
+    ],
+    stackShort: ["FastAPI", "PostgreSQL + Redis", "Next.js", "Python & TypeScript SDKs"],
+    accent: "#45d69b",
+    accentSoft: "#12291f",
+    links: {
+      repository: "https://github.com/habib-allahboukhtache-1/Relay",
+    },
+  },
 ];
 
 /**
@@ -808,7 +890,7 @@ export const journey = [
   {
     period: "2026",
     title: "Built in public",
-    body: "Independent software projects across AI and software development — Locally, CodeLine, and Job Hunter among them.",
+    body: "Independent software projects across AI and software development — DataLens, Locally, CodeLine, Job Hunter, and Relay among them.",
   },
   {
     period: "Dec 2026",

@@ -8,6 +8,7 @@ export function ProjectPreview({ slug }: { slug: Project["slug"] }) {
   if (slug === "datalens") return <DataLensPreview />;
   if (slug === "locally") return <LocallyPreview />;
   if (slug === "codeline") return <CodeLinePreview />;
+  if (slug === "relay") return <RelayPreview />;
   return <JobHunterPreview />;
 }
 
@@ -455,6 +456,112 @@ function JobHunterPreview() {
                 </span>
                 <span className="shrink-0 rounded-[2px] bg-[#d8b273]/15 px-1 py-[1.5px] text-[4.3px] text-[#e0c188]">
                   Apply
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Relay — task processing operations console                         */
+/* ------------------------------------------------------------------ */
+
+function RelayPreview() {
+  const queues = [
+    { name: "email", meta: "3 queued · 1 running", tone: "bg-[#45d69b]" },
+    { name: "reports", meta: "0 queued · 12 completed", tone: "bg-[#7dd3fc]" },
+    { name: "imports", meta: "1 retry wait", tone: "bg-[#fbbf24]" },
+  ];
+  const metrics = [
+    { label: "Total jobs", value: "128" },
+    { label: "Running", value: "2" },
+    { label: "Dead letters", value: "0" },
+  ];
+
+  return (
+    <div className="h-full w-full bg-[#0a1210] font-sans text-[#e6f2ec]">
+      <div className="flex h-full">
+        <aside className="flex w-[23%] min-w-[62px] flex-col border-r border-white/[0.07] bg-[#0d1713] px-2 py-2.5">
+          <div className="flex items-center gap-1">
+            <span className="grid size-[12px] place-items-center rounded-[2px] bg-[#45d69b] text-[6px] font-bold text-[#0b1f16]">
+              R
+            </span>
+            <span className="text-[7px] font-medium">Relay</span>
+          </div>
+
+          <div className="mt-3.5 space-y-[3px]">
+            {["Overview", "Queues", "Jobs", "Workers", "Schedules"].map((item, i) => (
+              <div
+                key={item}
+                className={`flex items-center justify-between rounded-[2px] px-1 py-[3.5px] ${
+                  i === 1 ? "bg-[#45d69b]/15 text-white/90" : "text-white/35"
+                }`}
+              >
+                <span className="text-[5.5px]">{item}</span>
+                {i === 2 && (
+                  <span className="rounded-full bg-[#45d69b]/20 px-1 text-[4.5px] text-[#7be3b6]">
+                    3
+                  </span>
+                )}
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-auto rounded-[3px] border border-white/[0.07] bg-white/[0.03] px-1.5 py-1.5">
+            <div className="text-[4.5px] uppercase tracking-[0.14em] text-white/25">
+              Workspace
+            </div>
+            <div className="mt-[2px] truncate text-[5.5px] text-white/70">my-team</div>
+          </div>
+        </aside>
+
+        <div className="flex min-w-0 flex-1 flex-col">
+          <div className="flex h-[26px] shrink-0 items-center justify-between border-b border-white/[0.07] px-2.5">
+            <span className="text-[6px] font-medium text-white/80">Operations overview</span>
+            <span className="flex items-center gap-1 text-[4.8px] text-white/35">
+              <span className="inline-block size-[4px] rounded-full bg-[#45d69b]" />
+              Live
+            </span>
+          </div>
+
+          <div className="mt-1.5 grid grid-cols-3 gap-[5px] px-2.5">
+            {metrics.map((metric) => (
+              <div
+                key={metric.label}
+                className="rounded-[3px] border border-white/[0.07] bg-white/[0.025] px-1.5 py-[5px]"
+              >
+                <div className="text-[4.3px] uppercase tracking-[0.12em] text-white/30">
+                  {metric.label}
+                </div>
+                <div className="mt-[2px] text-[8px] font-semibold text-white/90">
+                  {metric.value}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex items-center justify-between px-2.5 pt-2">
+            <span className="text-[5.5px] text-white/40">Queues</span>
+            <span className="text-[4.5px] text-white/25">View all</span>
+          </div>
+
+          <div className="mt-1.5 flex-1 space-y-[5px] px-2.5 pb-2">
+            {queues.map((queue) => (
+              <div
+                key={queue.name}
+                className="flex items-center gap-1.5 rounded-[3px] border border-white/[0.07] bg-white/[0.025] px-1.5 py-[5.5px]"
+              >
+                <span className={`size-[13px] shrink-0 rounded-[3px] ${queue.tone} opacity-80`} />
+                <div className="min-w-0 leading-tight">
+                  <div className="truncate font-mono text-[6px] text-white/80">{queue.name}</div>
+                  <div className="mt-[1px] text-[4.8px] text-white/35">{queue.meta}</div>
+                </div>
+                <span className="ml-auto shrink-0 rounded-[2px] bg-[#45d69b]/15 px-1 py-[1.5px] text-[4.3px] text-[#7be3b6]">
+                  Active
                 </span>
               </div>
             ))}

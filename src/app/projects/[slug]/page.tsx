@@ -294,6 +294,8 @@ export default async function ProjectPage({ params }: PageProps) {
                       "Secure execution of untrusted code — and feedback fast enough to think with."}
                     {project.slug === "job-hunter" &&
                       "Pipelines that collect and rank, so the human only has to decide."}
+                    {project.slug === "relay" &&
+                      "Durable execution you can watch — and a tenant boundary you can prove."}
                   </p>
                 </div>
 
